@@ -2,7 +2,11 @@
 // Strategy: NETWORK-FIRST. When online you always get the newest app.js / JSON /
 // HTML (so new MCQs show up right after a Vercel deploy); every successful
 // response is cached, and when offline the cached copy is used.
-const CACHE_NAME = "iba-mcq-v1"; // bump only if you change the CORE list below
+// BUILD_ID is replaced by vercel.json's buildCommand on EVERY deploy (git commit
+// id). So each push = new sw.js bytes = browser installs the new worker, which
+// deletes ALL old caches on activate. Locally it stays "dev" (no replacement).
+const BUILD_ID = "__BUILD_ID__";
+const CACHE_NAME = "iba-mcq-" + BUILD_ID;
 const CORE = [
   "./",
   "./index.html",
@@ -32,6 +36,7 @@ self.addEventListener("activate", (event) => {
     caches
       .keys()
       .then((keys) =>
+        // wipe EVERY old cache (any name), keep only this build's cache
         Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))),
       )
       .then(() => self.clients.claim()),

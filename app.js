@@ -53,6 +53,26 @@ let currentTopicFilter = "all"; // which chip is active on the Notes page
 })();
 
 // =====================================================
+//  AUTO-UPDATE after every deploy (works with sw.js)
+//  Each push gives sw.js a new BUILD_ID -> the browser installs the new service
+//  worker -> it deletes all old caches -> this page reloads ONCE so the newest
+//  files show immediately (no manual cache clearing on phone or desktop).
+// =====================================================
+if ("serviceWorker" in navigator) {
+  const hadController = !!navigator.serviceWorker.controller; // false on the very first visit
+  let reloadedForUpdate = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!hadController || reloadedForUpdate) return; // no reload on first install / no loops
+    reloadedForUpdate = true;
+    location.reload();
+  });
+  // ask for a fresh sw.js on every page load (don't wait for the browser's own schedule)
+  navigator.serviceWorker.getRegistration().then((reg) => {
+    if (reg) reg.update().catch(() => {});
+  });
+}
+
+// =====================================================
 //  BOOT
 // =====================================================
 init();
