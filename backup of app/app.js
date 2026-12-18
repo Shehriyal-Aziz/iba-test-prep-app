@@ -910,23 +910,89 @@ function selectablePool(value) {
   return pool;
 }
 
+// ---- From / To range (replaces the old "Count" box) --------------------
+// Range is by question number (qNum, the same number shown as "MCQ n").
+// The boxes are always PRE-FILLED with the lowest / highest qNum of the
+// chosen pool (All, a topic, or Bookmarked) and can never go outside it.
+// The old Count input is kept in the DOM but hidden.
+
+// Lowest / highest qNum available for the current dropdown choice.
+function testRangeBounds() {
+  const select = document.getElementById("test-topic");
+  if (!select) return null;
+  const base = selectablePool(select.value);
+  if (!base.length) return null;
+  const nums = base.map((d) => d.qNum);
+  return { lo: Math.min(...nums), hi: Math.max(...nums) };
+}
+
+// Current From/To, clamped into the available bounds (empty box = bound).
+function getTestRange() {
+  const b = testRangeBounds();
+  if (!b) return { from: 1, to: 0 }; // nothing available -> empty range
+  const clamp = (v) => Math.min(b.hi, Math.max(b.lo, v));
+  const f = parseInt(document.getElementById("test-from")?.value);
+  const t = parseInt(document.getElementById("test-to")?.value);
+  return {
+    from: Number.isNaN(f) ? b.lo : clamp(f),
+    to: Number.isNaN(t) ? b.hi : clamp(t),
+  };
+}
+
+function rangedPool(topic) {
+  const { from, to } = getTestRange();
+  return selectablePool(topic).filter((d) => d.qNum >= from && d.qNum <= to);
+}
+
+// Only the "N questions selected" hint (safe to call while typing).
+function updateTestRangeInfo() {
+  const select = document.getElementById("test-topic");
+  const info = document.getElementById("test-range-info");
+  if (!select || !info) return;
+  const n = rangedPool(select.value).length;
+  info.textContent = `${n} question${n === 1 ? "" : "s"} selected`;
+}
+
+// resetValues=true -> refill with the full range (lowest..highest).
+// resetValues=false -> keep what was typed, but clamp it into the bounds.
+// Called on dropdown change, on entering/leaving test setup, and when the
+// bookmark set changes — NOT on every keystroke (that would fight typing).
+function updateTestRange(resetValues) {
+  const fromEl = document.getElementById("test-from");
+  const toEl = document.getElementById("test-to");
+  if (!fromEl || !toEl) return;
+  const b = testRangeBounds();
+  if (b) {
+    fromEl.min = toEl.min = String(b.lo);
+    fromEl.max = toEl.max = String(b.hi);
+    if (resetValues) {
+      fromEl.value = String(b.lo);
+      toEl.value = String(b.hi);
+    } else {
+      const r = getTestRange(); // already clamped, empty -> bound
+      fromEl.value = String(r.from);
+      toEl.value = String(r.to);
+    }
+  } else {
+    fromEl.value = "";
+    toEl.value = "";
+  }
+  updateTestRangeInfo();
+}
+
 // Keeps the ⭐ Bookmarked count in the dropdown fresh and the Count box's max right.
 function refreshTestTopicSelect() {
   const select = document.getElementById("test-topic");
   if (!select) return;
   const opt = select.querySelector(`option[value="${BOOKMARK_FILTER}"]`);
   if (opt) opt.textContent = `⭐ Bookmarked (${countBookmarks()})`;
-  const testCount = document.getElementById("test-count");
-  if (testCount) {
-    const max = Math.max(1, selectablePool(select.value).length);
-    testCount.max = String(max);
-    if (parseInt(testCount.value) > max) testCount.value = String(max);
-  }
+  updateTestRange(false);
 }
 
 function ensureTopicSelect() {
   if (document.getElementById("test-topic")) {
     refreshTestTopicSelect(); // already injected — just refresh the bookmarked count
+    updateTestRange(true); // entering test setup: start with the full range
     return;
   }
 
@@ -966,11 +1032,48 @@ function ensureTopicSelect() {
   bmOpt.textContent = `⭐ Bookmarked (${countBookmarks()})`;
   select.appendChild(bmOpt);
 
-  select.addEventListener("change", refreshTestTopicSelect);
+  select.addEventListener("change", () => {
+    refreshTestTopicSelect();
+    updateTestRange(true);
+  });
 
   label.appendChild(select);
-  row.insertBefore(label, countLabel); // Topic first, then Count, then Order
+  row.insertBefore(label, countLabel); // Topic first, then Range, then Order
+
+  // From / To range (replaces Count)
+  const rangeLabel = document.createElement("label");
+  rangeLabel.style.cssText =
+    "display: flex; flex-direction: column; gap: 4px; font-size: 0.9em; font-weight: 600;";
+  rangeLabel.textContent = "Questions (from - to)";
+  const inputCss =
+    "width: 76px; padding: 6px 10px; border-radius: 7px; border: 1.5px solid var(--input-border); background: var(--input-bg); color: var(--text); font-size: 1em; outline: none;";
+  const rangeRow = document.createElement("div");
+  rangeRow.style.cssText = "display: flex; align-items: center; gap: 6px;";
+  const fromEl = document.createElement("input");
+  fromEl.type = "number";
+  fromEl.id = "test-from";
+  fromEl.style.cssText = inputCss;
+  const dash = document.createElement("span");
+  dash.textContent = "to";
+  dash.style.fontWeight = "400";
+  const toEl = document.createElement("input");
+  toEl.type = "number";
+  toEl.id = "test-to";
+  toEl.style.cssText = inputCss;
+  [fromEl, toEl].forEach((el) => {
+    el.addEventListener("input", updateTestRangeInfo); // live count while typing
+    el.addEventListener("change", () => updateTestRange(false)); // clamp when done typing
+  });
+  rangeRow.append(fromEl, dash, toEl);
+  const info = document.createElement("span");
+  info.id = "test-range-info";
+  info.style.cssText = "font-size: 0.8em; font-weight: 400; opacity: 0.75;";
+  rangeLabel.append(rangeRow, info);
+  row.insertBefore(rangeLabel, countLabel);
+  countLabel.style.display = "none"; // old Count box is no longer used
+
   refreshTestTopicSelect();
+  updateTestRange(true);
 }
 
 function exitTestMode() {
@@ -980,6 +1083,7 @@ function exitTestMode() {
   document.getElementById("test-results").style.display = "none";
   document.getElementById("test-setup").style.display = "block";
   refreshTestTopicSelect();
+  updateTestRange(true);
 }
 
 function startTest() {
@@ -994,11 +1098,21 @@ function startTest() {
   }
   testBookmarkMode = topic === BOOKMARK_FILTER;
 
-  const max = pool.length || 1;
-  const count = Math.min(
-    max,
-    Math.max(1, parseInt(document.getElementById("test-count").value) || 20),
-  );
+  // From / To (by qNum), clamped into the available questions. The test uses
+  // every question inside the range.
+  const { from, to } = getTestRange();
+  if (from > to) {
+    showToast("'From' must be less than or equal to 'To'");
+    updateTestRange(false);
+    return;
+  }
+  updateTestRange(false); // write the clamped values back into the boxes
+  pool = pool.filter((d) => d.qNum >= from && d.qNum <= to);
+  if (!pool.length) {
+    showToast("No questions in this range");
+    return;
+  }
+  const count = pool.length;
 
   if (order === "shuffle") {
     pool = pool.sort(() => Math.random() - 0.5);

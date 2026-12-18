@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link href="/manifest.json" rel="manifest"/>
 <meta content="#000000" name="theme-color"/>
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -12,6 +11,9 @@
 
 <!-- 2. style.css ka path fix kiya -->
 <link href="../../style.css" rel="stylesheet">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#1e3a5f">
+<link rel="apple-touch-icon" href="/icon-192.png">
 </head>
 <body>
 <!-- ===== STICKY TOOLBAR ===== -->
@@ -133,5 +135,12 @@
 
 <!-- 4. app.js ka path fix kiya -->
 <script src="../../app.js"></script>
+
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/sw.js");
+  }
+</script>
+
 </body>
 </html>
