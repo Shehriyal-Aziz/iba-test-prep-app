@@ -33,13 +33,19 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches
-      .keys()
-      .then((keys) =>
-        // wipe EVERY old cache (any name), keep only this build's cache
-        Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))),
-      )
-      .then(() => self.clients.claim()),
+    (async () => {
+      // wipe EVERY old cache (any name), keep only this build's cache
+      const keys = await caches.keys();
+      const old = keys.filter((k) => k !== CACHE_NAME);
+      await Promise.all(old.map((k) => caches.delete(k)));
+      await self.clients.claim();
+      // An update just replaced an older version -> refresh the open pages
+      // right away (works even if the page itself is still the old app.js).
+      if (old.length) {
+        const wins = await self.clients.matchAll({ type: "window" });
+        wins.forEach((c) => c.navigate(c.url).catch(() => {}));
+      }
+    })(),
   );
 });
 

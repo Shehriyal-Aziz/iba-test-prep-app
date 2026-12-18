@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reset cache</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:24px;box-sizing:border-box}
+    main{max-width:460px;width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:28px}
+    h1{margin:0 0 12px;font-size:22px}
+    pre{white-space:pre-wrap;background:rgba(0,0,0,.3);padding:12px;border-radius:10px;font-size:13px;line-height:1.6}
+    a{display:inline-block;margin-top:14px;padding:10px 18px;border-radius:10px;background:#2563eb;color:#fff;text-decoration:none;font-weight:700}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Resetting app cache…</h1>
+    <pre id="log">Working…</pre>
+    <a id="go" href="/index.html" style="display:none">Open app (fresh)</a>
+  </main>
+  <script>
+    // Removes service workers + cached files ONLY.
+    // Bookmarks / notes (localStorage) are NOT touched.
+    (async () => {
+      const log = (t) => (document.getElementById("log").textContent += "\n" + t);
+      document.getElementById("log").textContent = "";
+      try {
+        if ("serviceWorker" in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map((r) => r.unregister()));
+          log("Service workers removed: " + regs.length);
+        }
+        if (window.caches) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map((k) => caches.delete(k)));
+          log("Caches deleted: " + keys.length);
+        }
+        log("Done. Bookmarks and notes are safe.");
+      } catch (e) {
+        log("Error: " + e.message);
+      }
+      const go = document.getElementById("go");
+      go.href = "/index.html?fresh=" + Date.now();
+      go.style.display = "inline-block";
+    })();
+  </script>
+</body>
+</html>
