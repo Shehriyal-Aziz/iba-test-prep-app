@@ -1,0 +1,3655 @@
+{
+  "meta": {
+    "title": "Math — MCQ Notes (IBA Past Papers)",
+    "heading": "📚 Math — Problem Solving (IBA Past Papers)",
+    "description": "IBA past paper math MCQ bank — problem solving.",
+    "footer": "🎓 Total: 150 MCQs | Source: IBA Past Papers (Math)",
+    "total": 150
+  },
+  "questions": [
+    {
+      "qNum": 1,
+      "tag": "MCQ 1",
+      "question": "This year, 75% of the class of a college had taken at least 8 math courses. Of the remaining class, 60% had taken 6 or 7 math courses. What % of the class had taken fewer than 6 math courses?",
+      "options": [
+        {
+          "text": "0%",
+          "correct": false
+        },
+        {
+          "text": "10%",
+          "correct": true
+        },
+        {
+          "text": "15%",
+          "correct": false
+        },
+        {
+          "text": "30%",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 2,
+      "tag": "MCQ 2",
+      "question": "There is the same number of boys and girls on a school bus when it departs from school. At the first stop, 4 boys get off the bus and nobody gets on. After the first stop, there are twice as many girls as boys on the bus. How many girls are on the bus?",
+      "options": [
+        {
+          "text": "4",
+          "correct": false
+        },
+        {
+          "text": "6",
+          "correct": false
+        },
+        {
+          "text": "8",
+          "correct": true
+        },
+        {
+          "text": "12",
+          "correct": false
+        },
+        {
+          "text": "16",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 3,
+      "tag": "MCQ 3",
+      "question": "Two men and 5 boys together can finish a piece of work in 4 days, while 3 men and 6 boys can finish in 3 days. How many days will it take for 1 man alone to finish the work?",
+      "options": [
+        {
+          "text": "17 days",
+          "correct": false
+        },
+        {
+          "text": "14 days",
+          "correct": false
+        },
+        {
+          "text": "18 days",
+          "correct": true
+        },
+        {
+          "text": "36 days",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 4,
+      "tag": "MCQ 4",
+      "question": "Two classes took a test. Class A averaged 80 and class B averaged 90. The two classes together averaged about 83. Which class has more students?",
+      "options": [
+        {
+          "text": "Class A",
+          "correct": true
+        },
+        {
+          "text": "Class B",
+          "correct": false
+        },
+        {
+          "text": "Both have equal",
+          "correct": false
+        },
+        {
+          "text": "cannot be determined",
+          "correct": false
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "qNum": 5,
+      "tag": "MCQ 5",
+      "question": "Half the people on a bus get off at each stop after the first, and no one gets on after the first stop. If only one person gets off at stop number 7, how many people got on at the first stop?",
+      "options": [
+        {
+          "text": "128",
+          "correct": false
+        },
+        {
+          "text": "64",
+          "correct": true
+        },
+        {
+          "text": "32",
+          "correct": false
+        },
+        {
+          "text": "16",
+          "correct": false
+        },
+        {
+          "text": "8",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 6,
+      "tag": "MCQ 6",
+      "question": "What is the average of the first 50 positive odd integers?",
+      "options": [
+        {
+          "text": "50",
+          "correct": true
+        },
+        {
+          "text": "51",
+          "correct": false
+        },
+        {
+          "text": "52",
+          "correct": false
+        },
+        {
+          "text": "53",
+          "correct": false
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "qNum": 7,
+      "tag": "MCQ 7",
+      "question": "In the equation below, a and b are integers. If the equation is true for all values of x, what are the two possible values of c?\n\n(2x + a)(3x + b) = 6x² + cx + 7",
+      "options": [
+        {
+          "text": "8 and 12",
+          "correct": false
+        },
+        {
+          "text": "14 and 21",
+          "correct": false
+        },
+        {
+          "text": "15 and 18",
+          "correct": false
+        },
+        {
+          "text": "17 and 23",
+          "correct": true
+        }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "qNum": 8,
+      "tag": "MCQ 8",
+      "question": "In a certain committee, the ratio of women to men is 2:3. What percent of the members in the committee are men?",
+      "options": [
+        {
+          "text": "40",
+          "correct": false
+        },
+        {
+          "text": "50",
+          "correct": false
+        },
+        {
+          "text": "60",
+          "correct": true
+        },
+        {
+          "text": "70",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 9,
+      "tag": "MCQ 9",
+      "question": "If a family of 9 persons spends Rs 4800 in 8 months, how much will be spent by a family (living upon the same scale) of 24 persons in 16 months?",
+      "options": [
+        {
+          "text": "Rs 25,600",
+          "correct": true
+        },
+        {
+          "text": "Rs 26,600",
+          "correct": false
+        },
+        {
+          "text": "Rs 2,560",
+          "correct": false
+        },
+        {
+          "text": "Rs 25,000",
+          "correct": false
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "qNum": 10,
+      "tag": "MCQ 10",
+      "question": "For pumpkin carving, John will not use pumpkins that weigh less than 2 pounds or more than 10 pounds. If x represents the weight of a pumpkin, in pounds, he will not use, which of the following represents all possible values of x?",
+      "options": [
+        {
+          "text": "|x - 2| > 10",
+          "correct": false
+        },
+        {
+          "text": "|x - 4| > 6",
+          "correct": false
+        },
+        {
+          "text": "|x - 5| > 5",
+          "correct": false
+        },
+        {
+          "text": "|x - 6| > 4",
+          "correct": true
+        }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "qNum": 11,
+      "tag": "MCQ 11",
+      "question": "Laiba's average score after 4 tests is 86. What score on the 5th test would bring Laiba's average up to exactly 88?",
+      "options": [
+        {
+          "text": "94",
+          "correct": false
+        },
+        {
+          "text": "95",
+          "correct": false
+        },
+        {
+          "text": "96",
+          "correct": true
+        },
+        {
+          "text": "97",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 12,
+      "tag": "MCQ 12",
+      "question": "As a salesperson, your commission is directly proportional to the dollar amount of sales you make. If your sales are $800, your commission is $112. How much commission would you earn if you had $1,400 in sales?",
+      "options": [
+        {
+          "text": "$210",
+          "correct": false
+        },
+        {
+          "text": "$196",
+          "correct": true
+        },
+        {
+          "text": "$175",
+          "correct": false
+        },
+        {
+          "text": "$64",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 13,
+      "tag": "MCQ 13",
+      "question": "It costs 'a' dollars for an adult ticket and 's' dollars for a student ticket to attend a concert. The difference between the cost of 12 adult tickets and 18 student tickets is $36. Which of the following equations represents this relationship between 'a' and 's'?",
+      "options": [
+        {
+          "text": "12a + 18s = 36",
+          "correct": false
+        },
+        {
+          "text": "216as = 36",
+          "correct": false
+        },
+        {
+          "text": "|12a - 18s| = 36",
+          "correct": true
+        },
+        {
+          "text": "|12a + 18s| = 36",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 14,
+      "tag": "MCQ 14",
+      "question": "If a is the average of 4β &amp; 3, b is the average of 3β &amp; 12, and 2c is the sum of 3β &amp; -5, then find the sum of a, b, &amp; c in terms of β.",
+      "options": [
+        {
+          "text": "5β - 5",
+          "correct": false
+        },
+        {
+          "text": "10β + 3",
+          "correct": false
+        },
+        {
+          "text": "5β + 5",
+          "correct": true
+        },
+        {
+          "text": "58 + 5",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 15,
+      "tag": "MCQ 15",
+      "question": "A restaurant has two types of tables, rectangular ones that can seat 4 people and circular ones that can seat 8 people. If 144 people are enough to fill all 30 tables, how many rectangular tables does the restaurant have?",
+      "options": [
+        {
+          "text": "12",
+          "correct": false
+        },
+        {
+          "text": "16",
+          "correct": false
+        },
+        {
+          "text": "20",
+          "correct": false
+        },
+        {
+          "text": "24",
+          "correct": true
+        }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "qNum": 16,
+      "tag": "MCQ 16",
+      "question": "If the product of 3 consecutive integers is 210, then the sum of two smaller integers is:",
+      "options": [
+        {
+          "text": "5",
+          "correct": false
+        },
+        {
+          "text": "11",
+          "correct": true
+        },
+        {
+          "text": "12",
+          "correct": false
+        },
+        {
+          "text": "13",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 17,
+      "tag": "MCQ 17",
+      "question": "The arithmetic mean of the 5 consecutive integers starting with 's' is 'a'. What is the arithmetic mean of 9 consecutive integers that start with s + 2?",
+      "options": [
+        {
+          "text": "2 + s + a",
+          "correct": false
+        },
+        {
+          "text": "22 + a",
+          "correct": false
+        },
+        {
+          "text": "2s",
+          "correct": false
+        },
+        {
+          "text": "2a + 2",
+          "correct": false
+        },
+        {
+          "text": "4 + a",
+          "correct": true
+        }
+      ],
+      "correctIndex": 4
+    },
+    {
+      "qNum": 18,
+      "tag": "MCQ 18",
+      "question": "If 25^(4x-3) = 125^(2x-3), find x?",
+      "options": [
+        {
+          "text": "-3/2",
+          "correct": true
+        },
+        {
+          "text": "3",
+          "correct": false
+        },
+        {
+          "text": "6",
+          "correct": false
+        },
+        {
+          "text": "9",
+          "correct": false
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "qNum": 19,
+      "tag": "MCQ 19",
+      "question": "If 3x + 2y = 12 and xy = 6, find the value of 9x² + 4y².",
+      "options": [
+        {
+          "text": "72",
+          "correct": true
+        },
+        {
+          "text": "74",
+          "correct": false
+        },
+        {
+          "text": "76",
+          "correct": false
+        },
+        {
+          "text": "78",
+          "correct": false
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "qNum": 20,
+      "tag": "MCQ 20",
+      "question": "Three years ago, the average age of A and B was 18 years. C joins them now and the average age becomes 22 years. How old is C now?",
+      "options": [
+        {
+          "text": "24 years",
+          "correct": true
+        },
+        {
+          "text": "27 years",
+          "correct": false
+        },
+        {
+          "text": "28 years",
+          "correct": false
+        },
+        {
+          "text": "30 years",
+          "correct": false
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "qNum": 21,
+      "tag": "MCQ 21",
+      "question": "Sales tax in a certain community is 7%. If the sales tax on a new car was $1400, what was the selling price of the car?",
+      "options": [
+        {
+          "text": "$98",
+          "correct": false
+        },
+        {
+          "text": "$20,000",
+          "correct": true
+        },
+        {
+          "text": "$9800",
+          "correct": false
+        },
+        {
+          "text": "$1302",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 22,
+      "tag": "MCQ 22",
+      "question": "Find the mean of 5 consecutive even numbers starting from 1,094,624.",
+      "options": [
+        {
+          "text": "1,094,624",
+          "correct": false
+        },
+        {
+          "text": "1,094,626",
+          "correct": false
+        },
+        {
+          "text": "1,094,628",
+          "correct": true
+        },
+        {
+          "text": "Cannot be determined",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 23,
+      "tag": "MCQ 23",
+      "question": "Shahzaib tried to compute the average of his 7 test scores. He mistakenly divided the correct sum of all his test scores by 6, which yielded 84. What is Shahzaib's correct average test score?",
+      "options": [
+        {
+          "text": "70",
+          "correct": false
+        },
+        {
+          "text": "72",
+          "correct": true
+        },
+        {
+          "text": "84",
+          "correct": false
+        },
+        {
+          "text": "96",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 24,
+      "tag": "MCQ 24",
+      "question": "Which of the following is equivalent to 6x² + 5x - 6?",
+      "options": [
+        {
+          "text": "(2x - 3)(3x + 2)",
+          "correct": false
+        },
+        {
+          "text": "(2x - 3)(3x - 2)",
+          "correct": false
+        },
+        {
+          "text": "(2x + 3)(3x - 4)",
+          "correct": false
+        },
+        {
+          "text": "(3x - 2)(2x + 3)",
+          "correct": true
+        }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "qNum": 25,
+      "tag": "MCQ 25",
+      "question": "The value of [(10)¹⁶⁰ × (10)⁴⁰ ÷ (10)¹⁹⁶] is:",
+      "options": [
+        {
+          "text": "1000",
+          "correct": false
+        },
+        {
+          "text": "10000",
+          "correct": true
+        },
+        {
+          "text": "100000",
+          "correct": false
+        },
+        {
+          "text": "1000000",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 26,
+      "tag": "MCQ 26",
+      "question": "15% of 8 hours a day is spent on a meeting. How many minutes are spent in the meeting?",
+      "options": [
+        {
+          "text": "60",
+          "correct": false
+        },
+        {
+          "text": "72",
+          "correct": true
+        },
+        {
+          "text": "90",
+          "correct": false
+        },
+        {
+          "text": "120",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 27,
+      "tag": "MCQ 27",
+      "question": "Pipe A can fill an empty tank in 8 hours and another pipe can empty it in 16 hours. If both pipes are opened simultaneously, find the time to fill the tank:",
+      "options": [
+        {
+          "text": "8 hours",
+          "correct": false
+        },
+        {
+          "text": "12 hours",
+          "correct": false
+        },
+        {
+          "text": "16 hours",
+          "correct": true
+        },
+        {
+          "text": "None of these",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 28,
+      "tag": "MCQ 28",
+      "question": "The operation ◊ is defined as follows: For any positive numbers q and x, q ◊ x = ∛(q - √x). Which of the following is an integer?",
+      "options": [
+        {
+          "text": "9 ◊ 9",
+          "correct": false
+        },
+        {
+          "text": "67 ◊ 9",
+          "correct": true
+        },
+        {
+          "text": "4 ◊ 4",
+          "correct": false
+        },
+        {
+          "text": "None of these",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 29,
+      "tag": "MCQ 29",
+      "question": "If I travelled a distance of 540 km at the speed of 135 km/h and arrive 24 minutes late, then what should be my speed in km/h to arrive exactly on time?",
+      "options": [
+        {
+          "text": "130",
+          "correct": false
+        },
+        {
+          "text": "150",
+          "correct": true
+        },
+        {
+          "text": "140",
+          "correct": false
+        },
+        {
+          "text": "160",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 30,
+      "tag": "MCQ 30",
+      "question": "The average of a particular set of nine numbers is 10. When one of the numbers is doubled, the average of the set increases to 12. What is the number that was doubled?",
+      "options": [
+        {
+          "text": "20",
+          "correct": false
+        },
+        {
+          "text": "18",
+          "correct": true
+        },
+        {
+          "text": "16",
+          "correct": false
+        },
+        {
+          "text": "14",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 31,
+      "tag": "MCQ 31",
+      "question": "If a and b are integers such that ab &gt; 0 and (a)² = 81 and 5(b)³ = -625. Find the value of b - a?",
+      "options": [
+        {
+          "text": "14",
+          "correct": false
+        },
+        {
+          "text": "4",
+          "correct": true
+        },
+        {
+          "text": "-14",
+          "correct": false
+        },
+        {
+          "text": "-4",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 32,
+      "tag": "MCQ 32",
+      "question": "In a ship, there is food sufficient for 1200 men for 10 days. How long will the food last if 200 men leave the ship?",
+      "options": [
+        {
+          "text": "20",
+          "correct": false
+        },
+        {
+          "text": "15",
+          "correct": false
+        },
+        {
+          "text": "12",
+          "correct": true
+        },
+        {
+          "text": "10",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 33,
+      "tag": "MCQ 33",
+      "question": "The table below shows some values for the function f(x). If f(x) = g × 3^(-kx) for some constants g and k, what is the value of g?\n\nx: -1, 1, 2\nf(x): 729, 9, 1",
+      "options": [
+        {
+          "text": "1",
+          "correct": false
+        },
+        {
+          "text": "9",
+          "correct": false
+        },
+        {
+          "text": "81",
+          "correct": true
+        },
+        {
+          "text": "729",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 34,
+      "tag": "MCQ 34",
+      "question": "The lengths of the sides of a right triangle are x, x - 2, and x + 5. Which of the following equations could be used to find x?",
+      "options": [
+        {
+          "text": "x + x - 2 = x + 5",
+          "correct": false
+        },
+        {
+          "text": "x² + (x + 5)² = (x - 2)²",
+          "correct": false
+        },
+        {
+          "text": "x² + (x - 2)² = (x + 5)²",
+          "correct": true
+        },
+        {
+          "text": "(x - 2)² + (x + 5)² = x²",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 35,
+      "tag": "MCQ 35",
+      "question": "A start-up company opened with 8 employees. The company's growth plan assumes that 2 new employees will be hired each quarter (every 3 months) for the first 5 years. If an equation is written in the form y = ax + b to represent the number of employees, y, employed by the company x quarters after the company opened, what is the value of b?",
+      "options": [
+        {
+          "text": "3",
+          "correct": false
+        },
+        {
+          "text": "8",
+          "correct": true
+        },
+        {
+          "text": "2",
+          "correct": false
+        },
+        {
+          "text": "5",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 36,
+      "tag": "MCQ 36",
+      "question": "The average (arithmetic mean) of the integers from 200 to 400, inclusive is how much greater than the average of the integers from 50 to 100, inclusive?",
+      "options": [
+        {
+          "text": "225",
+          "correct": true
+        },
+        {
+          "text": "150",
+          "correct": false
+        },
+        {
+          "text": "175",
+          "correct": false
+        },
+        {
+          "text": "200",
+          "correct": false
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "qNum": 37,
+      "tag": "MCQ 37",
+      "question": "If |2x + 5| = 7 and |5y - 3| = 6, which of the following is NOT a possible value of 2x + 5y?",
+      "options": [
+        {
+          "text": "11",
+          "correct": false
+        },
+        {
+          "text": "-15",
+          "correct": false
+        },
+        {
+          "text": "15",
+          "correct": true
+        },
+        {
+          "text": "-3",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 38,
+      "tag": "MCQ 38",
+      "question": "A certain pump can drain a full 375-gallon tank in 15 minutes. At this rate, how many more minutes would it take to drain a full 600-gallon tank?",
+      "options": [
+        {
+          "text": "9",
+          "correct": true
+        },
+        {
+          "text": "15",
+          "correct": false
+        },
+        {
+          "text": "18",
+          "correct": false
+        },
+        {
+          "text": "24",
+          "correct": false
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "qNum": 39,
+      "tag": "MCQ 39",
+      "question": "A bag contains mangoes that are either green or yellow. The ratio of green mangoes to yellow mangoes in the bag is 3 to 5. When two green mangoes are removed and ten yellow mangoes are added, the ratio becomes 2 to 5. How many green mangoes were originally in the bag?",
+      "options": [
+        {
+          "text": "32",
+          "correct": false
+        },
+        {
+          "text": "26",
+          "correct": false
+        },
+        {
+          "text": "18",
+          "correct": true
+        },
+        {
+          "text": "30",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 40,
+      "tag": "MCQ 40",
+      "question": "If Tyson travels a distance of 80 miles at the speed of 40 mph and a distance of 40 miles at the speed of 80 mph, then what is his average speed for the entire journey?",
+      "options": [
+        {
+          "text": "60",
+          "correct": false
+        },
+        {
+          "text": "48",
+          "correct": true
+        },
+        {
+          "text": "80",
+          "correct": false
+        },
+        {
+          "text": "70",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 41,
+      "tag": "MCQ 41",
+      "question": "In a 3 hour examination of 310 questions, there are 50 math problems. If twice as much time should be allowed for each math problem as for each of the other problems, how many minutes should be spent on the math problems?",
+      "options": [
+        {
+          "text": "45 minutes",
+          "correct": false
+        },
+        {
+          "text": "50 minutes",
+          "correct": true
+        },
+        {
+          "text": "62 minutes",
+          "correct": false
+        },
+        {
+          "text": "68 minutes",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 42,
+      "tag": "MCQ 42",
+      "question": "If a and b are integers such that ab &lt; 0 and a² = 81 and 5b³ = -625. Find the value of |b - a|.",
+      "options": [
+        {
+          "text": "14",
+          "correct": true
+        },
+        {
+          "text": "4",
+          "correct": false
+        },
+        {
+          "text": "-14",
+          "correct": false
+        },
+        {
+          "text": "-4",
+          "correct": false
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "qNum": 43,
+      "tag": "MCQ 43",
+      "question": "The last term of a sequence given by Tₙ = n² - 14n is 51. The number of terms in the sequence are:",
+      "options": [
+        {
+          "text": "15",
+          "correct": false
+        },
+        {
+          "text": "16",
+          "correct": false
+        },
+        {
+          "text": "17",
+          "correct": true
+        },
+        {
+          "text": "18",
+          "correct": false
+        },
+        {
+          "text": "None of these",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 44,
+      "tag": "MCQ 44",
+      "question": "The area of a triangle with vertices (0, 0), (8, 0) and (12, 6) is",
+      "options": [
+        {
+          "text": "12",
+          "correct": false
+        },
+        {
+          "text": "24",
+          "correct": true
+        },
+        {
+          "text": "36",
+          "correct": false
+        },
+        {
+          "text": "48",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 45,
+      "tag": "MCQ 45",
+      "question": "If (x - y)^(1/3) = (x - y)^(-1/3), then which of the following must be true?",
+      "options": [
+        {
+          "text": "x = 1",
+          "correct": false
+        },
+        {
+          "text": "y = 1",
+          "correct": false
+        },
+        {
+          "text": "(x - y)² = 1",
+          "correct": true
+        },
+        {
+          "text": "x + (y)² = 1",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 46,
+      "tag": "MCQ 46",
+      "question": "At a camp on Mount Everest, the supplies can last for 300 people for 20 days at a rate of 1 kg of food per day per person. If 100 of the people get cold and have to leave immediately without consuming any food, at what rate the food can be consumed now by the people to make the food last for 15 days?",
+      "options": [
+        {
+          "text": "1.75",
+          "correct": false
+        },
+        {
+          "text": "2",
+          "correct": true
+        },
+        {
+          "text": "1.5",
+          "correct": false
+        },
+        {
+          "text": "1",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 47,
+      "tag": "MCQ 47",
+      "question": "If a number is chosen from 1 to 50, what is the probability that the number is divisible by 2 or 3 or both?",
+      "options": [
+        {
+          "text": "33/50",
+          "correct": true
+        },
+        {
+          "text": "1/2",
+          "correct": false
+        },
+        {
+          "text": "4/25",
+          "correct": false
+        },
+        {
+          "text": "31/50",
+          "correct": false
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "qNum": 48,
+      "tag": "MCQ 48",
+      "question": "Point A (-4, 1) is in the standard (x, y) coordinate plane. What must be the coordinates of point B so that the line x = 2 is the perpendicular bisector of AB?",
+      "options": [
+        {
+          "text": "(-6, 1)",
+          "correct": false
+        },
+        {
+          "text": "(-4, -1)",
+          "correct": false
+        },
+        {
+          "text": "(-4, 3)",
+          "correct": false
+        },
+        {
+          "text": "(8, 1)",
+          "correct": true
+        }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "qNum": 49,
+      "tag": "MCQ 49",
+      "question": "Four times the smallest of three consecutive integers is three more than three times the largest. Find the middle integer:",
+      "options": [
+        {
+          "text": "12",
+          "correct": false
+        },
+        {
+          "text": "11",
+          "correct": false
+        },
+        {
+          "text": "10",
+          "correct": true
+        },
+        {
+          "text": "9",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 50,
+      "tag": "MCQ 50",
+      "question": "There are how many 3-digit numbers such that middle digit is the average of the first and last?",
+      "options": [
+        {
+          "text": "45",
+          "correct": true
+        },
+        {
+          "text": "50",
+          "correct": false
+        },
+        {
+          "text": "525",
+          "correct": false
+        },
+        {
+          "text": "None of These",
+          "correct": false
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "qNum": 51,
+      "tag": "MCQ 51",
+      "question": "350 people at a movie order either a popcorn or a soda or both. If 179 order a popcorn and 57 order both, how many more orders only soda than those who order only popcorn?",
+      "options": [
+        {
+          "text": "49",
+          "correct": true
+        },
+        {
+          "text": "171",
+          "correct": false
+        },
+        {
+          "text": "65",
+          "correct": false
+        },
+        {
+          "text": "122",
+          "correct": false
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "qNum": 52,
+      "tag": "MCQ 52",
+      "question": "What is 15% of 35% of 200?",
+      "options": [
+        {
+          "text": "30",
+          "correct": false
+        },
+        {
+          "text": "10.5",
+          "correct": true
+        },
+        {
+          "text": "70",
+          "correct": false
+        },
+        {
+          "text": "60",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 53,
+      "tag": "MCQ 53",
+      "question": "undefined",
+      "options": [
+        {
+          "text": "false",
+          "correct": false
+        },
+        {
+          "text": "false",
+          "correct": false
+        },
+        {
+          "text": "false",
+          "correct": false
+        },
+        {
+          "text": "tick here",
+          "correct": true
+        }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "qNum": 54,
+      "tag": "MCQ 54",
+      "question": "If one root of the equation -4x² + 9x + k = 0 is reciprocal of the other, then the value of k is.",
+      "options": [
+        {
+          "text": "0",
+          "correct": false
+        },
+        {
+          "text": "4",
+          "correct": false
+        },
+        {
+          "text": "-4",
+          "correct": true
+        },
+        {
+          "text": "None of these",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 55,
+      "tag": "MCQ 55",
+      "question": "A number c is called a fixed point of the function f(x) if and only if f(c) = c. A set of all fixed points is called a fixed set. The fixed set of f(x) = x³ + x² - x is",
+      "options": [
+        {
+          "text": "{-2, 0}",
+          "correct": false
+        },
+        {
+          "text": "{0, 1}",
+          "correct": false
+        },
+        {
+          "text": "{-2, 0} ∩ {0, 1}",
+          "correct": false
+        },
+        {
+          "text": "{-2, 0} ∪ {0, 1}",
+          "correct": true
+        }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "qNum": 56,
+      "tag": "MCQ 56",
+      "question": "When a partnership is being dissolved, the total amount that is to be divided is $16900. If there are three friends Jan, Sam and Mike and they have agreed that the total amount will be divided in a way that Jan will get 3/4 of Sam and Sam will get 2/3 of Mike, find the amount that Jan will get.",
+      "options": [
+        {
+          "text": "1300",
+          "correct": false
+        },
+        {
+          "text": "2700",
+          "correct": false
+        },
+        {
+          "text": "3900",
+          "correct": true
+        },
+        {
+          "text": "9000",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 57,
+      "tag": "MCQ 57",
+      "question": "|10x + 1| - 5 &gt; -4",
+      "options": [
+        {
+          "text": "x > 0",
+          "correct": false
+        },
+        {
+          "text": "x < -1/5",
+          "correct": false
+        },
+        {
+          "text": "-1/5 < x < 0",
+          "correct": false
+        },
+        {
+          "text": "x < -1/5, x > 0",
+          "correct": true
+        }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "qNum": 58,
+      "tag": "MCQ 58",
+      "question": "If 2m + 1/m = 3√2, find 8m³ + 1/m³",
+      "options": [
+        {
+          "text": "27√2",
+          "correct": false
+        },
+        {
+          "text": "54√2",
+          "correct": false
+        },
+        {
+          "text": "36√2",
+          "correct": true
+        },
+        {
+          "text": "None of these",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 59,
+      "tag": "MCQ 59",
+      "question": "The diagonal of a rectangle is 10 and one of its sides is 6. What is the area of the triangle formed by the diagonal and two sides of the rectangle?",
+      "options": [
+        {
+          "text": "24",
+          "correct": true
+        },
+        {
+          "text": "48",
+          "correct": false
+        },
+        {
+          "text": "50",
+          "correct": false
+        },
+        {
+          "text": "1000",
+          "correct": false
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "qNum": 60,
+      "tag": "MCQ 60",
+      "question": "The average of temperatures at noontime from Monday to Friday is 50; the lowest being 45. What is the maximum possible range of the temperatures?",
+      "options": [
+        {
+          "text": "20",
+          "correct": false
+        },
+        {
+          "text": "25",
+          "correct": true
+        },
+        {
+          "text": "40",
+          "correct": false
+        },
+        {
+          "text": "45",
+          "correct": false
+        },
+        {
+          "text": "75",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 61,
+      "tag": "MCQ 61",
+      "question": "To have a better presentation a typist leaves a one inch margin on both sides of the width and 1.5 inch margins on both sides of the length and uses the remaining middle part for typing. What fraction part of the page's area is being used for typing if the page has a width of 8 inches and length of 11 inches?",
+      "options": [
+        {
+          "text": "6/11",
+          "correct": true
+        },
+        {
+          "text": "133/76",
+          "correct": false
+        },
+        {
+          "text": "4/9",
+          "correct": false
+        },
+        {
+          "text": "2/11",
+          "correct": false
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "qNum": 62,
+      "tag": "MCQ 62",
+      "question": "If f(x) = x³ + 4x² + 2, for how many real numbers h does f(h) = 5?",
+      "options": [
+        {
+          "text": "One",
+          "correct": false
+        },
+        {
+          "text": "Two",
+          "correct": false
+        },
+        {
+          "text": "Three",
+          "correct": true
+        },
+        {
+          "text": "Four",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 63,
+      "tag": "MCQ 63",
+      "question": "What is the solution set of the following equation?\n√(2x + 6) + 4 = x + 3",
+      "options": [
+        {
+          "text": "{-1}",
+          "correct": false
+        },
+        {
+          "text": "{5}",
+          "correct": true
+        },
+        {
+          "text": "{-1, 5}",
+          "correct": false
+        },
+        {
+          "text": "{0, -1, 5}",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 64,
+      "tag": "MCQ 64",
+      "question": "If f(x) = (x - 1)/x (the domain of f(x) is the set of all real numbers except 0 and 1), then f(x) + 1/(f(x)) =",
+      "options": [
+        {
+          "text": "(x - 1)/x",
+          "correct": false
+        },
+        {
+          "text": "1 + 1/x",
+          "correct": false
+        },
+        {
+          "text": "1 + 1/(x × (x - 1))",
+          "correct": false
+        },
+        {
+          "text": "2 + 1/(x × (x - 1))",
+          "correct": true
+        }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "qNum": 65,
+      "tag": "MCQ 65",
+      "question": "If x = -1/2, then which of the following is always positive for n &gt; 0?",
+      "options": [
+        {
+          "text": "nˣ",
+          "correct": true
+        },
+        {
+          "text": "xⁿ",
+          "correct": false
+        },
+        {
+          "text": "nx",
+          "correct": false
+        },
+        {
+          "text": "n + x",
+          "correct": false
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "qNum": 66,
+      "tag": "MCQ 66",
+      "question": "Find the equation of the straight line whose x-intercept is 3/2 and y-intercept is -2/3.",
+      "options": [
+        {
+          "text": "4x + 9y + 6 = 0",
+          "correct": false
+        },
+        {
+          "text": "-4x + 9y + 6 = 0",
+          "correct": true
+        },
+        {
+          "text": "4x - 9y + 6 = 0",
+          "correct": false
+        },
+        {
+          "text": "-4x - 9y + 6 = 0",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 67,
+      "tag": "MCQ 67",
+      "question": "In an Asia Cup cricket match against India, Pakistan scored 238 runs without losing a wicket. The score consisted of byes, wides and runs scored by two opening batsmen: Fakhar and Imam. The runs scored included 26 wides. There are 4 more byes than wides. If the ratio of the runs scored by Fakhar and Imam is 6:7, then the runs scored by Fakhar are?",
+      "options": [
+        {
+          "text": "84",
+          "correct": true
+        },
+        {
+          "text": "96",
+          "correct": false
+        },
+        {
+          "text": "88",
+          "correct": false
+        },
+        {
+          "text": "100",
+          "correct": false
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "qNum": 68,
+      "tag": "MCQ 68",
+      "question": "If it takes Ian to do 2/7 of work in 3/2 hours, how long will it take him to complete the job in total?",
+      "options": [
+        {
+          "text": "10/4",
+          "correct": false
+        },
+        {
+          "text": "5",
+          "correct": false
+        },
+        {
+          "text": "21/4",
+          "correct": true
+        },
+        {
+          "text": "7",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 69,
+      "tag": "MCQ 69",
+      "question": "On a particular day at the academy, 1/2 of the students of the class were absent and 3/4 of those who were present failed on a math test. If 12 students passed the test, what is the total number of students who failed the test?",
+      "options": [
+        {
+          "text": "24",
+          "correct": false
+        },
+        {
+          "text": "36",
+          "correct": true
+        },
+        {
+          "text": "48",
+          "correct": false
+        },
+        {
+          "text": "72",
+          "correct": false
+        },
+        {
+          "text": "96",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 70,
+      "tag": "MCQ 70",
+      "question": "Ahmad spent 2/3 of his savings on a used car, and he spent 1/4 of his remaining savings on a new carpet. If the carpet costs him Rs. 250, then the amount spent by him on the car is:",
+      "options": [
+        {
+          "text": "Rs. 1000",
+          "correct": false
+        },
+        {
+          "text": "Rs. 1200",
+          "correct": false
+        },
+        {
+          "text": "Rs. 2000",
+          "correct": true
+        },
+        {
+          "text": "Rs. 3000",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 71,
+      "tag": "MCQ 71",
+      "question": "When Abdullah was 10 years old his mother was 4 times his age. Now her mother is twice as old as Abdullah. What is her age?",
+      "options": [
+        {
+          "text": "50",
+          "correct": false
+        },
+        {
+          "text": "55",
+          "correct": false
+        },
+        {
+          "text": "60",
+          "correct": true
+        },
+        {
+          "text": "80",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 72,
+      "tag": "MCQ 72",
+      "question": "A new airplane can travel at speeds up to 4,680 miles per hour. How many miles can the airplane travel in 10 seconds?",
+      "options": [
+        {
+          "text": "1.3",
+          "correct": false
+        },
+        {
+          "text": "7.8",
+          "correct": false
+        },
+        {
+          "text": "13",
+          "correct": true
+        },
+        {
+          "text": "78",
+          "correct": false
+        },
+        {
+          "text": "130",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 73,
+      "tag": "MCQ 73",
+      "question": "Osama earns Rs. 500 for his first 40 hours of work in a week. In a specific week, Osama is paid double of his regular hourly rate, and he earns Rs. 600 in that week. How many hours did he work that week?",
+      "options": [
+        {
+          "text": "4 hours",
+          "correct": false
+        },
+        {
+          "text": "5 hours",
+          "correct": false
+        },
+        {
+          "text": "40 hours",
+          "correct": false
+        },
+        {
+          "text": "44 hours",
+          "correct": true
+        }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "qNum": 74,
+      "tag": "MCQ 74",
+      "question": "If 2(1 + 5) = 3(w - 4), then w =",
+      "options": [
+        {
+          "text": "0",
+          "correct": false
+        },
+        {
+          "text": "4",
+          "correct": false
+        },
+        {
+          "text": "8",
+          "correct": true
+        },
+        {
+          "text": "2",
+          "correct": false
+        },
+        {
+          "text": "6",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 75,
+      "tag": "MCQ 75",
+      "question": "Which of the following is a value of x for which the expression (-3)/(x² + 3x - 10) is undefined?",
+      "options": [
+        {
+          "text": "-3",
+          "correct": false
+        },
+        {
+          "text": "-2",
+          "correct": false
+        },
+        {
+          "text": "0",
+          "correct": false
+        },
+        {
+          "text": "2",
+          "correct": true
+        }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "qNum": 76,
+      "tag": "MCQ 76",
+      "question": "If 0 &lt; x &lt; y &lt; 10, which of the following is lowest in value?",
+      "options": [
+        {
+          "text": "x/y",
+          "correct": false
+        },
+        {
+          "text": "y/x",
+          "correct": false
+        },
+        {
+          "text": "(y - x)/x",
+          "correct": false
+        },
+        {
+          "text": "(x - y)/x",
+          "correct": true
+        }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "qNum": 77,
+      "tag": "MCQ 77",
+      "question": "A child has 4 shirts, 2 pants, and 2 pair of shoes. What is the total number of outfits he can make?",
+      "options": [
+        {
+          "text": "3",
+          "correct": false
+        },
+        {
+          "text": "4",
+          "correct": false
+        },
+        {
+          "text": "5",
+          "correct": false
+        },
+        {
+          "text": "none of above",
+          "correct": true
+        }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "qNum": 78,
+      "tag": "MCQ 78",
+      "question": "A man engaged a servant on the condition that he would pay him Rs 90 and a turban after a service of one year. He served only for nine months and received a turban plus Rs 65. Find the price of the turban.",
+      "options": [
+        {
+          "text": "Rs 10",
+          "correct": true
+        },
+        {
+          "text": "Rs 75",
+          "correct": false
+        },
+        {
+          "text": "Rs 100",
+          "correct": false
+        },
+        {
+          "text": "Rs 90",
+          "correct": false
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "qNum": 79,
+      "tag": "MCQ 79",
+      "question": "If p is the average (arithmetic mean) of 3a and 7, q is the average of 5a and 13, and r is the average of 4a and 22, what is the average of p, q, and r in terms of a?",
+      "options": [
+        {
+          "text": "3a + 7",
+          "correct": false
+        },
+        {
+          "text": "4a + 10.5",
+          "correct": false
+        },
+        {
+          "text": "2a + 7",
+          "correct": true
+        },
+        {
+          "text": "12a + 42",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 80,
+      "tag": "MCQ 80",
+      "question": "How many integral divisors does the number 2160 have?",
+      "options": [
+        {
+          "text": "9",
+          "correct": false
+        },
+        {
+          "text": "8",
+          "correct": false
+        },
+        {
+          "text": "27",
+          "correct": false
+        },
+        {
+          "text": "40",
+          "correct": true
+        }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "qNum": 81,
+      "tag": "MCQ 81",
+      "question": "Simplify 3⁻² × 81^(3/5) ÷ (729)^(-1/3)",
+      "options": [
+        {
+          "text": "9",
+          "correct": false
+        },
+        {
+          "text": "27",
+          "correct": false
+        },
+        {
+          "text": "81",
+          "correct": false
+        },
+        {
+          "text": "None of above",
+          "correct": true
+        }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "qNum": 82,
+      "tag": "MCQ 82",
+      "question": "B can do a piece of work in 8 days. B undertakes to do it for Rs. 320, with the help of C in 6 days. C's share is:",
+      "options": [
+        {
+          "text": "Rs. 80",
+          "correct": true
+        },
+        {
+          "text": "Rs. 240",
+          "correct": false
+        },
+        {
+          "text": "Rs. 100",
+          "correct": false
+        },
+        {
+          "text": "Rs. 120",
+          "correct": false
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "qNum": 83,
+      "tag": "MCQ 83",
+      "question": "undefined",
+      "options": [
+        {
+          "text": "false",
+          "correct": false
+        },
+        {
+          "text": "false",
+          "correct": false
+        },
+        {
+          "text": "false",
+          "correct": false
+        },
+        {
+          "text": "tick here",
+          "correct": true
+        }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "qNum": 84,
+      "tag": "MCQ 84",
+      "question": "If 3^x = 10, what is the value of 3^(x-3)?",
+      "options": [
+        {
+          "text": "10/3",
+          "correct": false
+        },
+        {
+          "text": "10/9",
+          "correct": false
+        },
+        {
+          "text": "10/27",
+          "correct": true
+        },
+        {
+          "text": "27/10",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 85,
+      "tag": "MCQ 85",
+      "question": "Find the perimeter of the square in which a circle of area 144π is inscribed.",
+      "options": [
+        {
+          "text": "12",
+          "correct": false
+        },
+        {
+          "text": "24",
+          "correct": false
+        },
+        {
+          "text": "48",
+          "correct": false
+        },
+        {
+          "text": "96",
+          "correct": true
+        }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "qNum": 86,
+      "tag": "MCQ 86",
+      "question": "If x = a⁵ = b³, then ab =",
+      "options": [
+        {
+          "text": "x⁵",
+          "correct": false
+        },
+        {
+          "text": "x^(-1/4)",
+          "correct": false
+        },
+        {
+          "text": "x^(8/15)",
+          "correct": true
+        },
+        {
+          "text": "x^(3/2)",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 87,
+      "tag": "MCQ 87",
+      "question": "3√5 + 2/(3√5) can be simplified to",
+      "options": [
+        {
+          "text": "(3√5 + 2)/(3√5)",
+          "correct": false
+        },
+        {
+          "text": "(9√5 + 2)/(3√5)",
+          "correct": false
+        },
+        {
+          "text": "(47√5)/15",
+          "correct": true
+        },
+        {
+          "text": "59/√5",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 88,
+      "tag": "MCQ 88",
+      "question": "A plank of wood is cut into three pieces such that the first piece is thrice as long as the second, and the second piece is 7 times as long as the third. The first piece is what fraction of the length of the entire plank of wood?",
+      "options": [
+        {
+          "text": "3/4",
+          "correct": false
+        },
+        {
+          "text": "1/3",
+          "correct": false
+        },
+        {
+          "text": "1/4",
+          "correct": false
+        },
+        {
+          "text": "21/29",
+          "correct": true
+        }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "qNum": 89,
+      "tag": "MCQ 89",
+      "question": "After a school allowed admission, the ratio of students opting Geography to the students not opting Geography becomes 5 : 4. If 45 more students have opted the Geography, what was the original number of students in the class assuming there were equal no. of students who opted Geography and the ones who did not opt it?",
+      "options": [
+        {
+          "text": "360",
+          "correct": true
+        },
+        {
+          "text": "180",
+          "correct": false
+        },
+        {
+          "text": "110",
+          "correct": false
+        },
+        {
+          "text": "150",
+          "correct": false
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "qNum": 90,
+      "tag": "MCQ 90",
+      "question": "The total cost of renting a car is $30.00 for each day and 30¢ for each mile the car is driven. What is the total cost of renting the car for 5 days and driving 350 miles? (Note: No sales tax is involved.)",
+      "options": [
+        {
+          "text": "$106.5",
+          "correct": false
+        },
+        {
+          "text": "$135.00",
+          "correct": false
+        },
+        {
+          "text": "$255.00",
+          "correct": true
+        },
+        {
+          "text": "$10650.00",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 91,
+      "tag": "MCQ 91",
+      "question": "The average of 20 numbers is 46. The average of eight of those numbers is 40. What is the average of the remaining numbers?",
+      "options": [
+        {
+          "text": "30",
+          "correct": false
+        },
+        {
+          "text": "40",
+          "correct": false
+        },
+        {
+          "text": "50",
+          "correct": true
+        },
+        {
+          "text": "60",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 92,
+      "tag": "MCQ 92",
+      "question": "In a certain population, there are 3 times as many people aged twenty-one or under as there are people over twenty-one. The ratio of those twenty-one or under to the total population is",
+      "options": [
+        {
+          "text": "1 to 2",
+          "correct": false
+        },
+        {
+          "text": "1 to 3",
+          "correct": false
+        },
+        {
+          "text": "1 to 4",
+          "correct": false
+        },
+        {
+          "text": "3 to 4",
+          "correct": true
+        }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "qNum": 93,
+      "tag": "MCQ 93",
+      "question": "In the figure above, two line segments in the x-y plane form a right triangle with the x-axis. One segment joins the origin O to the point (2, a), and the other joins (2, a) to (10, 0); the right angle is at (2, a). What is the area of the triangle?",
+      "options": [
+        {
+          "text": "25√2",
+          "correct": false
+        },
+        {
+          "text": "20",
+          "correct": true
+        },
+        {
+          "text": "25",
+          "correct": false
+        },
+        {
+          "text": "20√2",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 94,
+      "tag": "MCQ 94",
+      "question": "Before it rained, 2/7 of the people were inside the hall and the remaining were in the lawn. As soon as it started raining, 3/5 of the people who were in the lawn moved to hall. What fraction of the people are still present in the lawn?",
+      "options": [
+        {
+          "text": "5/7",
+          "correct": false
+        },
+        {
+          "text": "2/7",
+          "correct": true
+        },
+        {
+          "text": "3/7",
+          "correct": false
+        },
+        {
+          "text": "2/5",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 95,
+      "tag": "MCQ 95",
+      "question": "Find 't' if the sum of consecutive even integers from -50 to t, inclusive, is 220.",
+      "options": [
+        {
+          "text": "55",
+          "correct": false
+        },
+        {
+          "text": "56",
+          "correct": false
+        },
+        {
+          "text": "57",
+          "correct": false
+        },
+        {
+          "text": "58",
+          "correct": true
+        }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "qNum": 96,
+      "tag": "MCQ 96",
+      "question": "Over a two week span, John ate 20 pounds of chicken wings and 15 pounds of hot dogs. Kyle ate 20% more chicken wings and 40% more hot dogs. Considering only chicken wings and hot dogs, Kyle ate approximately x percent more food, by weight, than John. What is x (rounded to the nearest percent)?",
+      "options": [
+        {
+          "text": "25",
+          "correct": false
+        },
+        {
+          "text": "20",
+          "correct": false
+        },
+        {
+          "text": "30",
+          "correct": true
+        },
+        {
+          "text": "35",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 97,
+      "tag": "MCQ 97",
+      "question": "A jar contains a number of jellybeans of which 27 are red, 87 are green, and the rest are blue. If the probability of choosing a blue jellybean from this jar at random is 2/5, how many blue jellybeans are in the jar?",
+      "options": [
+        {
+          "text": "36",
+          "correct": false
+        },
+        {
+          "text": "54",
+          "correct": false
+        },
+        {
+          "text": "76",
+          "correct": true
+        },
+        {
+          "text": "98",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 98,
+      "tag": "MCQ 98",
+      "question": "Let f(x) = ax + b, where a and b are given constants. If f(-10) = -f(10) and the slope of the graph of f is -8, then",
+      "options": [
+        {
+          "text": "f(-8) = -8",
+          "correct": false
+        },
+        {
+          "text": "f(6) = 0",
+          "correct": false
+        },
+        {
+          "text": "f(4) < 0",
+          "correct": true
+        },
+        {
+          "text": "None of these",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 99,
+      "tag": "MCQ 99",
+      "question": "For some constant α, the graph of the quadratic function f(x) = -x² + 2αx is a parabola with x-intercepts at A and B and vertex C. If the area of the triangle whose vertices are A, B, and C equals 125, what is the value of α?",
+      "options": [
+        {
+          "text": "3√3",
+          "correct": false
+        },
+        {
+          "text": "5√5",
+          "correct": false
+        },
+        {
+          "text": "3",
+          "correct": false
+        },
+        {
+          "text": "5",
+          "correct": true
+        }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "qNum": 100,
+      "tag": "MCQ 100",
+      "question": "If the positive integer x leaves a remainder of 3 when divided by 7, what will the remainder be when x + 11 is divided by 7?",
+      "options": [
+        {
+          "text": "0",
+          "correct": true
+        },
+        {
+          "text": "1",
+          "correct": false
+        },
+        {
+          "text": "2",
+          "correct": false
+        },
+        {
+          "text": "3",
+          "correct": false
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "qNum": 101,
+      "tag": "MCQ 101",
+      "question": "How many integers between 199 and 599 are multiples of 3?",
+      "options": [
+        {
+          "text": "130",
+          "correct": false
+        },
+        {
+          "text": "131",
+          "correct": false
+        },
+        {
+          "text": "132",
+          "correct": false
+        },
+        {
+          "text": "133",
+          "correct": true
+        }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "qNum": 102,
+      "tag": "MCQ 102",
+      "question": "Candy previously sold for $1.60 per pound is now offered for 48 cents in a 6-ounce package. What is the ratio of the former price to the present price?",
+      "options": [
+        {
+          "text": "3:1",
+          "correct": false
+        },
+        {
+          "text": "10:3",
+          "correct": false
+        },
+        {
+          "text": "5:4",
+          "correct": true
+        },
+        {
+          "text": "3:10",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 103,
+      "tag": "MCQ 103",
+      "question": "The functions g and h are defined below. What is the value of h(0)?\ng(x) = 2x - 1\nh(x) = 1 - g(x)",
+      "options": [
+        {
+          "text": "-2",
+          "correct": false
+        },
+        {
+          "text": "0",
+          "correct": false
+        },
+        {
+          "text": "1",
+          "correct": false
+        },
+        {
+          "text": "2",
+          "correct": true
+        }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "qNum": 104,
+      "tag": "MCQ 104",
+      "question": "Which of the following number is between -1/13 and -1/15?",
+      "options": [
+        {
+          "text": "-0.06",
+          "correct": false
+        },
+        {
+          "text": "-0.07",
+          "correct": true
+        },
+        {
+          "text": "-0.08",
+          "correct": false
+        },
+        {
+          "text": "None of these",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 105,
+      "tag": "MCQ 105",
+      "question": "The figure below shows the graph of a curve y = f(x) and a straight line y = g(x) in a portion of the xy-plane.\nIn the portion of the plane shown above, for how many values of x does f(x) = g(x)?",
+      "options": [
+        {
+          "text": "None",
+          "correct": false
+        },
+        {
+          "text": "One",
+          "correct": false
+        },
+        {
+          "text": "Two",
+          "correct": false
+        },
+        {
+          "text": "Three",
+          "correct": true
+        }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "qNum": 106,
+      "tag": "MCQ 106",
+      "question": "The roots of the equation f(x) are -3, 9 &amp; 1. Which of the following defines f(x)?",
+      "options": [
+        {
+          "text": "f(x) = (x + 3)(x - 9)(x + 1)",
+          "correct": false
+        },
+        {
+          "text": "f(x) = (x + 3)(x² - 10x + 9)",
+          "correct": true
+        },
+        {
+          "text": "f(x) = (x - 9)(x - 1)",
+          "correct": false
+        },
+        {
+          "text": "f(x) = (x - 3)(x - 5)(x - 1)",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 107,
+      "tag": "MCQ 107",
+      "question": "Brett currently spends $160 each month on gas. His current car is able to travel 30 miles per gallon of gas. He decides to switch his current car for a new car that is able to travel 40 miles per gallon of gas. Assuming the price of gallon stays the same, how much will he spend on gas each month with his new car?",
+      "options": [
+        {
+          "text": "$100",
+          "correct": false
+        },
+        {
+          "text": "$120",
+          "correct": true
+        },
+        {
+          "text": "$130",
+          "correct": false
+        },
+        {
+          "text": "$140",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 108,
+      "tag": "MCQ 108",
+      "question": "One root of the equation x² - 5x + k = 0 is 3 (where k is a constant). What are the roots of x² - 5x - k = 0?",
+      "options": [
+        {
+          "text": "6 and -1",
+          "correct": true
+        },
+        {
+          "text": "-6 and 1",
+          "correct": false
+        },
+        {
+          "text": "6 and 1",
+          "correct": false
+        },
+        {
+          "text": "-6 and -1",
+          "correct": false
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "qNum": 109,
+      "tag": "MCQ 109",
+      "question": "Solve for x: |(1 - 2x)/3| &lt; 9",
+      "options": [
+        {
+          "text": "13 < x < 14",
+          "correct": false
+        },
+        {
+          "text": "-14 < x < -13",
+          "correct": false
+        },
+        {
+          "text": "-14 < x < 13",
+          "correct": false
+        },
+        {
+          "text": "-13 < x < 14",
+          "correct": true
+        }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "qNum": 110,
+      "tag": "MCQ 110",
+      "question": "Prime Minister Imran Khan's helicopter can travel 7.5 miles per gallon. Distance from Bani Gala to PM House is 4.5 miles. Calculating the number of gallons, find the cost of petrol for two-way traveling of PM from PM House to Bani Gala and back. (PER GALLON PRICE IS PKR 350)",
+      "options": [
+        {
+          "text": "Rs 240",
+          "correct": false
+        },
+        {
+          "text": "Rs 420",
+          "correct": true
+        },
+        {
+          "text": "Rs 210",
+          "correct": false
+        },
+        {
+          "text": "500",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 111,
+      "tag": "MCQ 111",
+      "question": "The equation whose roots are 4 + √5 and 4 - √5 is:",
+      "options": [
+        {
+          "text": "x² + x + 11 = 0",
+          "correct": false
+        },
+        {
+          "text": "x² - 8x + 11 = 0",
+          "correct": true
+        },
+        {
+          "text": "x² - 6x + 11 = 0",
+          "correct": false
+        },
+        {
+          "text": "x² - 4x + 11 = 0",
+          "correct": false
+        },
+        {
+          "text": "x² - 2x + 11 = 0",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 112,
+      "tag": "MCQ 112",
+      "question": "During a 4-week proper eating and exercise program, Bill lost 9 pounds. If the amount he lost in the second 2-week period is half the amount he lost in the first 2-week period, how many pounds did Bill lose in the second 2-week period?",
+      "options": [
+        {
+          "text": "3 pounds",
+          "correct": true
+        },
+        {
+          "text": "4 pounds",
+          "correct": false
+        },
+        {
+          "text": "5 pounds",
+          "correct": false
+        },
+        {
+          "text": "6 pounds",
+          "correct": false
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "qNum": 113,
+      "tag": "MCQ 113",
+      "question": "If f(x) = x² - 45, and f(2a) = -20, then what could be the value of a?",
+      "options": [
+        {
+          "text": "2.5 only",
+          "correct": false
+        },
+        {
+          "text": "-2.5 only",
+          "correct": false
+        },
+        {
+          "text": "Both 2.5 and -2.5",
+          "correct": true
+        },
+        {
+          "text": "None of these",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 114,
+      "tag": "MCQ 114",
+      "question": "An operation ◊ is defined as follows: For any two integers x and y, x ◊ y = √(x - √y), which of the following is NOT an integer (note √z means positive square root of z)?",
+      "options": [
+        {
+          "text": "25 ◊ 81",
+          "correct": false
+        },
+        {
+          "text": "11 ◊ 4",
+          "correct": false
+        },
+        {
+          "text": "67 ◊ 9",
+          "correct": false
+        },
+        {
+          "text": "36 ◊ 36",
+          "correct": true
+        }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "qNum": 115,
+      "tag": "MCQ 115",
+      "question": "Sum of two consecutive integers is x. What would be the product of them?",
+      "options": [
+        {
+          "text": "x²/2 - 1/2",
+          "correct": false
+        },
+        {
+          "text": "x²/2 + 1/2",
+          "correct": false
+        },
+        {
+          "text": "x²/4 - 1/4",
+          "correct": true
+        },
+        {
+          "text": "x²/4 + 1/4",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 116,
+      "tag": "MCQ 116",
+      "question": "If |2x - 3| = 7, which of the following could be the value of x?",
+      "options": [
+        {
+          "text": "5 only",
+          "correct": false
+        },
+        {
+          "text": "-2 only",
+          "correct": false
+        },
+        {
+          "text": "Both 5 and -2",
+          "correct": true
+        },
+        {
+          "text": "None of these",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 117,
+      "tag": "MCQ 117",
+      "question": "A vertical pole, 6 feet high casts a shadow 4 feet long. At the same time a tree casts a shadow 64 feet long. What is the height, in feet of the tree?",
+      "options": [
+        {
+          "text": "44",
+          "correct": false
+        },
+        {
+          "text": "72",
+          "correct": false
+        },
+        {
+          "text": "96",
+          "correct": true
+        },
+        {
+          "text": "192",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 118,
+      "tag": "MCQ 118",
+      "question": "A number 100 is either multiplied by 2 or by 3, the outcome is then increased by 1 or by 2 and then divided by either 3 or by 4. Which of the following can be a result of the process?",
+      "options": [
+        {
+          "text": "64",
+          "correct": false
+        },
+        {
+          "text": "66",
+          "correct": false
+        },
+        {
+          "text": "67",
+          "correct": true
+        },
+        {
+          "text": "None of these",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 119,
+      "tag": "MCQ 119",
+      "question": "In the sequence 7, -9, 81/7, ..., the first term is 7 and each term after the first is equal to m times the previous term. Which of the following is true about m?",
+      "options": [
+        {
+          "text": "m > -1",
+          "correct": false
+        },
+        {
+          "text": "m < -2",
+          "correct": false
+        },
+        {
+          "text": "m > 0",
+          "correct": false
+        },
+        {
+          "text": "None of these",
+          "correct": true
+        }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "qNum": 120,
+      "tag": "MCQ 120",
+      "question": "If x, y and z are three consecutive prime integers such that 10 &lt; x &lt; y &lt; z &lt; 20, what is the lowest possible value of z - y?",
+      "options": [
+        {
+          "text": "2",
+          "correct": true
+        },
+        {
+          "text": "4",
+          "correct": false
+        },
+        {
+          "text": "6",
+          "correct": false
+        },
+        {
+          "text": "8",
+          "correct": false
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "qNum": 121,
+      "tag": "MCQ 121",
+      "question": "The sum of three numbers is 952. One of the numbers, z, is 40% less than the sum of other two numbers. What is the value of z?",
+      "options": [
+        {
+          "text": "272",
+          "correct": false
+        },
+        {
+          "text": "380.8",
+          "correct": false
+        },
+        {
+          "text": "357",
+          "correct": true
+        },
+        {
+          "text": "571.2",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 122,
+      "tag": "MCQ 122",
+      "question": "The base of triangle T is half of the length of rectangle R. The height of triangle T is twice the width of rectangle R. Then,",
+      "options": [
+        {
+          "text": "the area of triangle T is same as the area of rectangle R",
+          "correct": false
+        },
+        {
+          "text": "the area of triangle T is twice as large as the area of rectangle R",
+          "correct": false
+        },
+        {
+          "text": "the area of triangle T is half of the area of rectangle R",
+          "correct": true
+        },
+        {
+          "text": "None of these",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 123,
+      "tag": "MCQ 123",
+      "question": "A group of 202 people went on an overnight camping trip, taking 60 tents with them. Some of the tents held 2 people each, and the rest held 4 people each. Assuming all the tents were filled to capacity and every person got to sleep in a tent, exactly how many of the tents were 2-person tents?",
+      "options": [
+        {
+          "text": "30",
+          "correct": false
+        },
+        {
+          "text": "20",
+          "correct": false
+        },
+        {
+          "text": "19",
+          "correct": true
+        },
+        {
+          "text": "18",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 124,
+      "tag": "MCQ 124",
+      "question": "Find the x-coordinate of (30, -20) when reflected over Y-axis.",
+      "options": [
+        {
+          "text": "30",
+          "correct": false
+        },
+        {
+          "text": "20",
+          "correct": false
+        },
+        {
+          "text": "-30",
+          "correct": true
+        },
+        {
+          "text": "-20",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 125,
+      "tag": "MCQ 125",
+      "question": "If (x/y)^(m - 1) = (y/x)^(m - 3), then m equals?",
+      "options": [
+        {
+          "text": "1",
+          "correct": false
+        },
+        {
+          "text": "2",
+          "correct": true
+        },
+        {
+          "text": "3",
+          "correct": false
+        },
+        {
+          "text": "4",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 126,
+      "tag": "MCQ 126",
+      "question": "Which point doesn't lie in the interior of the triangle whose vertices are (-10, 0), (10, 0) and (0, 10)?",
+      "options": [
+        {
+          "text": "(5, 4)",
+          "correct": false
+        },
+        {
+          "text": "(-5, 4)",
+          "correct": false
+        },
+        {
+          "text": "(0, 4)",
+          "correct": false
+        },
+        {
+          "text": "(-5, 6)",
+          "correct": true
+        }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "qNum": 127,
+      "tag": "MCQ 127",
+      "question": "We are arranging 4 digits from the set {0, 1, 2, ..., 9} and not allowing repetition. The two restrictions we must honor are that the digit 0 cannot appear in the thousands' position and that the units' digit be odd. Number of ways to achieve this is",
+      "options": [
+        {
+          "text": "9000",
+          "correct": false
+        },
+        {
+          "text": "4500",
+          "correct": false
+        },
+        {
+          "text": "7759",
+          "correct": false
+        },
+        {
+          "text": "2240",
+          "correct": true
+        }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "qNum": 128,
+      "tag": "MCQ 128",
+      "question": "In the system of equations below, a and b are constants. If the system has infinitely many solutions, what is the value of a?\n2x - 5y = a\nbx + 10y = -8",
+      "options": [
+        {
+          "text": "-4",
+          "correct": false
+        },
+        {
+          "text": "1/4",
+          "correct": false
+        },
+        {
+          "text": "4",
+          "correct": true
+        },
+        {
+          "text": "16",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 129,
+      "tag": "MCQ 129",
+      "question": "In the equation xy = 240, the value of y is greater than 30. Which of the following values of x represents the greatest value of x possible?\nI. 12   II. 10   III. 6   IV. 3",
+      "options": [
+        {
+          "text": "I & II only",
+          "correct": false
+        },
+        {
+          "text": "II only",
+          "correct": false
+        },
+        {
+          "text": "III only",
+          "correct": true
+        },
+        {
+          "text": "IV only",
+          "correct": false
+        },
+        {
+          "text": "III & IV",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 130,
+      "tag": "MCQ 130",
+      "question": "Company A, company B, and company C are three internet providers in a certain area of the country. The ratio of subscribers of A to B to C is 2:5:6. If there are a total of 65,000 subscriptions, how many of the 65,000 use company A and Company C?",
+      "options": [
+        {
+          "text": "55,000",
+          "correct": false
+        },
+        {
+          "text": "40,000",
+          "correct": true
+        },
+        {
+          "text": "35,000",
+          "correct": false
+        },
+        {
+          "text": "30,000",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 131,
+      "tag": "MCQ 131",
+      "question": "Dave and Mathew invested 14000 and 18000 in a business. But Mathew joins Dave in the middle of the business, not at the start of the year. Assuming Dave does not withdraw any amount, and that the profit at the end of the year was 7:6, find out for how many months did Mathew invest his money?",
+      "options": [
+        {
+          "text": "A",
+          "correct": false
+        },
+        {
+          "text": "8",
+          "correct": true
+        },
+        {
+          "text": "10",
+          "correct": false
+        },
+        {
+          "text": "6",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 132,
+      "tag": "MCQ 132",
+      "question": "A store owner paid $120 wholesale price for a suit. He needs to make a 35% profit on the sale of the suit. By how much should he markup the price of the suit to make his desired profit?",
+      "options": [
+        {
+          "text": "$42",
+          "correct": true
+        },
+        {
+          "text": "$162",
+          "correct": false
+        },
+        {
+          "text": "$78",
+          "correct": false
+        },
+        {
+          "text": "$282",
+          "correct": false
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "qNum": 133,
+      "tag": "MCQ 133",
+      "question": "The discount price of a book is 20% less than the retail price. James manages to purchase the book at 30% off the discount price at a special book sale. What percent of the retail price did James pay?",
+      "options": [
+        {
+          "text": "42%",
+          "correct": false
+        },
+        {
+          "text": "48%",
+          "correct": false
+        },
+        {
+          "text": "50%",
+          "correct": false
+        },
+        {
+          "text": "56%",
+          "correct": true
+        }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "qNum": 134,
+      "tag": "MCQ 134",
+      "question": "Which of the following consists of the y-coordinates of all the points that satisfy the system of inequalities below?\ny &gt; 2x - 1\n2x &gt; 5",
+      "options": [
+        {
+          "text": "y > 6",
+          "correct": false
+        },
+        {
+          "text": "y > 4",
+          "correct": true
+        },
+        {
+          "text": "y > 5/2",
+          "correct": false
+        },
+        {
+          "text": "y > 3/2",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 135,
+      "tag": "MCQ 135",
+      "question": "Solution of the equation 32/(4x - 1) - 30/(4x - 1) = 1?\nI. 2.25   II. -1.75   III. 0.75",
+      "options": [
+        {
+          "text": "I only",
+          "correct": false
+        },
+        {
+          "text": "II only",
+          "correct": false
+        },
+        {
+          "text": "III only",
+          "correct": true
+        },
+        {
+          "text": "I and II only",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 136,
+      "tag": "MCQ 136",
+      "question": "In which quadrant does the complex number -5 + 3i lie?",
+      "options": [
+        {
+          "text": "I",
+          "correct": false
+        },
+        {
+          "text": "II",
+          "correct": true
+        },
+        {
+          "text": "III",
+          "correct": false
+        },
+        {
+          "text": "IV",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 137,
+      "tag": "MCQ 137",
+      "question": "The value of the nth term of a sequence is given by the expression b²ⁿ - 5. If the second term of the sequence is 76, which of the following could be the value of b?\nI. -3\nII. 3\nIII. 9",
+      "options": [
+        {
+          "text": "I only",
+          "correct": false
+        },
+        {
+          "text": "II only",
+          "correct": false
+        },
+        {
+          "text": "III only",
+          "correct": false
+        },
+        {
+          "text": "I and II only",
+          "correct": true
+        }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "qNum": 138,
+      "tag": "MCQ 138",
+      "question": "If (81⁻⁴)ᵏ = 9⁻¹⁶, what is the value of k?",
+      "options": [
+        {
+          "text": "8",
+          "correct": false
+        },
+        {
+          "text": "4",
+          "correct": false
+        },
+        {
+          "text": "2",
+          "correct": true
+        },
+        {
+          "text": "1",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 139,
+      "tag": "MCQ 139",
+      "question": "3 - [2³ - (3 - 16 ÷ 2)]",
+      "options": [
+        {
+          "text": "10",
+          "correct": false
+        },
+        {
+          "text": "-10",
+          "correct": true
+        },
+        {
+          "text": "9",
+          "correct": false
+        },
+        {
+          "text": "-9",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 140,
+      "tag": "MCQ 140",
+      "question": "If 2x + y = 8 and x &lt; 7, which of the following must be true?",
+      "options": [
+        {
+          "text": "y > -6",
+          "correct": true
+        },
+        {
+          "text": "y < -6",
+          "correct": false
+        },
+        {
+          "text": "-6 < y < 7",
+          "correct": false
+        },
+        {
+          "text": "y > 6",
+          "correct": false
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "qNum": 141,
+      "tag": "MCQ 141",
+      "question": "-5t - 7 ≤ 8. What are all possible values of t?",
+      "options": [
+        {
+          "text": "t ≤ 2",
+          "correct": false
+        },
+        {
+          "text": "-3 ≤ t",
+          "correct": true
+        },
+        {
+          "text": "t ≤ -2",
+          "correct": false
+        },
+        {
+          "text": "t ≤ -3",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 142,
+      "tag": "MCQ 142",
+      "question": "How many three digit positive integers exist that when divided by 3 leave a remainder of 2?",
+      "options": [
+        {
+          "text": "150",
+          "correct": false
+        },
+        {
+          "text": "200",
+          "correct": false
+        },
+        {
+          "text": "250",
+          "correct": false
+        },
+        {
+          "text": "300",
+          "correct": true
+        }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "qNum": 143,
+      "tag": "MCQ 143",
+      "question": "If the expression (3x²)/(3x - 1) is written in the equivalent form x/(3x - 1) + A, what is A in terms of x?",
+      "options": [
+        {
+          "text": "3x",
+          "correct": false
+        },
+        {
+          "text": "x",
+          "correct": true
+        },
+        {
+          "text": "(3x² - 1)/(3x - 1)",
+          "correct": false
+        },
+        {
+          "text": "None of these",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 144,
+      "tag": "MCQ 144",
+      "question": "In a group of 6 boys and 4 girls, four children are to be selected. In how many different ways can they be selected such that at least one boy should be there?",
+      "options": [
+        {
+          "text": "540",
+          "correct": false
+        },
+        {
+          "text": "210",
+          "correct": false
+        },
+        {
+          "text": "90",
+          "correct": false
+        },
+        {
+          "text": "209",
+          "correct": true
+        }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "qNum": 145,
+      "tag": "MCQ 145",
+      "question": "Meredith has a red hat, a blue hat, and a white hat. She also has three sweaters (one red, one blue, and one white) and three pairs of jeans (one red, one blue and one white). Meredith wants to wear a red, white and blue outfit consisting of one hat, one sweater and pair of jeans. How many different possibilities does she have?",
+      "options": [
+        {
+          "text": "3",
+          "correct": false
+        },
+        {
+          "text": "6",
+          "correct": true
+        },
+        {
+          "text": "9",
+          "correct": false
+        },
+        {
+          "text": "12",
+          "correct": false
+        },
+        {
+          "text": "27",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 146,
+      "tag": "MCQ 146",
+      "question": "If an identical coin is flipped under identical circumstances, what is the probability of flipping heads five times in a row?",
+      "options": [
+        {
+          "text": "5/2",
+          "correct": false
+        },
+        {
+          "text": "1/8",
+          "correct": false
+        },
+        {
+          "text": "1/16",
+          "correct": false
+        },
+        {
+          "text": "1/32",
+          "correct": true
+        }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "qNum": 147,
+      "tag": "MCQ 147",
+      "question": "x, y, and z are positive integers. Which of the following lists all the possible ways for x + y + z to be an odd number?\nI. One of the numbers is odd.\nII. Two of the numbers are odd.\nIII. Three of the numbers are odd.",
+      "options": [
+        {
+          "text": "I",
+          "correct": false
+        },
+        {
+          "text": "I and II",
+          "correct": false
+        },
+        {
+          "text": "I and III",
+          "correct": true
+        },
+        {
+          "text": "II and III",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 148,
+      "tag": "MCQ 148",
+      "question": "Jason runs 1 mile, then he runs 1/2 miles more, then he runs 1/4 miles more, and so on. If he continues this process indefinitely, how far will he run?",
+      "options": [
+        {
+          "text": "1.5",
+          "correct": false
+        },
+        {
+          "text": "2",
+          "correct": true
+        },
+        {
+          "text": "2.5",
+          "correct": false
+        },
+        {
+          "text": "3",
+          "correct": false
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "qNum": 149,
+      "tag": "MCQ 149",
+      "question": "An integer is subtracted from its square. The result could be which of the following?\nI. An even integer.\nII. The product of two consecutive integers.",
+      "options": [
+        {
+          "text": "I only",
+          "correct": false
+        },
+        {
+          "text": "II only",
+          "correct": false
+        },
+        {
+          "text": "I and II",
+          "correct": true
+        },
+        {
+          "text": "None of these",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "qNum": 150,
+      "tag": "MCQ 150",
+      "question": "If the equation of a line is given by x = 2y + 3, then which of the following equations represents the equation of a line parallel to the given line?",
+      "options": [
+        {
+          "text": "y = 2x + 3",
+          "correct": false
+        },
+        {
+          "text": "y = 2x",
+          "correct": false
+        },
+        {
+          "text": "2y = x + 3",
+          "correct": true
+        },
+        {
+          "text": "x + 2y = 0",
+          "correct": false
+        }
+      ],
+      "correctIndex": 2
+    }
+  ]
+}
