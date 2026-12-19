@@ -3465,15 +3465,15 @@
         },
         {
           "text": "people with broad general education have not contributed much to civilization",
-          "correct": true
+          "correct": false
         },
         {
           "text": "students should not undertake any specialized work",
-          "correct": false
+          "correct": true
         }
       ],
       "correctIndex": 2,
-      "explanation": "💡 Passage mein first theory supporters sirf itna kehte hain ke \"the greatest contributions to civilization are made by those who are expert in their trade or profession\" — unhon ne kahin ye nahi kaha ke broad general education wale logon ne civilization mein bilkul contribute nahi kiya.\n\n✅ People with broad general education have not contributed much to civilization (sahi — wo isse agree NAHI karenge)\n• Ye statement unke daway se zyada extreme/overstated hai; unhone sirf experts ko \"greatest\" credit diya hai, generalists ko \"zero\" credit kabhi nahi kaha — is liye ye unka point nahi.\n\n❌ Experts have contributed most to the progress in the modern world\n• Ye seedha unka apna stance hai (\"greatest contributions ... made by those who are expert\"), is liye wo iss se agree karenge.\n\n❌ Students should study a few subjects that will help them in their profession\n• Ye bhi unka stance hai (\"narrow range of subjects which will benefit them directly in their subsequent careers\"), is liye agree karenge.\n\n❌ Students should not undertake any specialized work\n• Ye unke asal maqsad (specialization) se seedha mukhalif baat hai, lekin passage mein first theory ka core dawa specifically \"experts ka contribution\" aur \"narrow subjects career ke liye faydemand\" hai — in dono se seedha match na hone ki wajah se ye option utna precise target nahi jitna correct option hai",
+      "explanation": "jo h likha huwa accept kro ",
       "topic": "Reading Comprehension"
     },
     {
