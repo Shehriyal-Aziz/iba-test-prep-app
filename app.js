@@ -64,6 +64,7 @@ let currentTopicFilter = "all"; // which chip is active on the Notes page
 // =====================================================
 const SYNC_URL = "https://hbqavithefzrvcaulylg.supabase.co"; // e.g. "https://abcdxyz.supabase.co"
 const SYNC_KEY = "sb_publishable_G1B1_h_9jgTsWrbo4WU_0w_SNCTAVAU"; // Supabase "anon" / "publishable" key (safe to be public)
+const FIXED_SYNC_CODE = "cb7be6a3941600721c80c5f1";
 
 const Sync = (() => {
   const enabled = !!(SYNC_URL && SYNC_KEY);
@@ -86,10 +87,8 @@ const Sync = (() => {
       return d;
     }
   };
-  const getCode = () => {
-    const c = localStorage.getItem(K_CODE);
-    return c && CODE_RE.test(c) ? c : "";
-  };
+   const getCode = () => FIXED_SYNC_CODE; 
+   
   const testRunning = () => {
     const t = document.getElementById("test-active");
     return !!t && t.style.display === "block";
