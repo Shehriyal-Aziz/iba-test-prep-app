@@ -62,8 +62,8 @@ let currentTopicFilter = "all"; // which chip is active on the Notes page
 //  - Works offline: changes wait in a queue and upload when you're back online.
 //  - Cache clearing / deploys never touch this data.
 // =====================================================
-const SYNC_URL = ""; // e.g. "https://abcdxyz.supabase.co"
-const SYNC_KEY = ""; // Supabase "anon" / "publishable" key (safe to be public)
+const SYNC_URL = "https://hbqavithefzrvcaulylg.supabase.co"; // e.g. "https://abcdxyz.supabase.co"
+const SYNC_KEY = "sb_publishable_G1B1_h_9jgTsWrbo4WU_0w_SNCTAVAU"; // Supabase "anon" / "publishable" key (safe to be public)
 
 const Sync = (() => {
   const enabled = !!(SYNC_URL && SYNC_KEY);
