@@ -53,6 +53,26 @@ let currentTopicFilter = "all"; // which chip is active on the Notes page
 })();
 
 // =====================================================
+//  AUTO-UPDATE after every deploy (works with sw.js)
+//  Each push gives sw.js a new BUILD_ID -> the browser installs the new service
+//  worker -> it deletes all old caches -> this page reloads ONCE so the newest
+//  files show immediately (no manual cache clearing on phone or desktop).
+// =====================================================
+if ("serviceWorker" in navigator) {
+  const hadController = !!navigator.serviceWorker.controller; // false on the very first visit
+  let reloadedForUpdate = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!hadController || reloadedForUpdate) return; // no reload on first install / no loops
+    reloadedForUpdate = true;
+    location.reload();
+  });
+  // ask for a fresh sw.js on every page load (don't wait for the browser's own schedule)
+  navigator.serviceWorker.getRegistration().then((reg) => {
+    if (reg) reg.update().catch(() => {});
+  });
+}
+
+// =====================================================
 //  BOOT
 // =====================================================
 init();
@@ -910,105 +930,127 @@ function selectablePool(value) {
   return pool;
 }
 
-// ---- From / To range (replaces the old "Count" box) --------------------
-// Range is by question number (qNum, the same number shown as "MCQ n").
-// The boxes are always PRE-FILLED with the lowest / highest qNum of the
-// chosen pool (All, a topic, or Bookmarked) and can never go outside it.
-// The old Count input is kept in the DOM but hidden.
+// ---- Test sources: dropdown + From/To range (+ optional extra rows) -------
+// The first row is the main source. The "+" button next to Order adds more
+// rows; the test is the MERGE (union, no duplicates) of every row's questions.
+// Range is by question number (qNum, the number shown as "MCQ n"). Boxes are
+// pre-filled with the lowest/highest qNum of that row's pool and can never go
+// outside it. The old Count input is kept in the DOM but hidden.
+let testSources = []; // [{ select, fromEl, toEl, info, wrap }]  (index 0 = main row)
+let testProtectedBookmarks = new Set(); // qNums whose bookmark must not change during the running test
 
-// Lowest / highest qNum available for the current dropdown choice.
-function testRangeBounds() {
-  const select = document.getElementById("test-topic");
-  if (!select) return null;
-  const base = selectablePool(select.value);
+function rowBounds(row) {
+  const base = selectablePool(row.select.value);
   if (!base.length) return null;
   const nums = base.map((d) => d.qNum);
   return { lo: Math.min(...nums), hi: Math.max(...nums) };
 }
 
-// Current From/To, clamped into the available bounds (empty box = bound).
-function getTestRange() {
-  const b = testRangeBounds();
+// Row's From/To clamped into its bounds (empty box = bound).
+function rowRange(row) {
+  const b = rowBounds(row);
   if (!b) return { from: 1, to: 0 }; // nothing available -> empty range
   const clamp = (v) => Math.min(b.hi, Math.max(b.lo, v));
-  const f = parseInt(document.getElementById("test-from")?.value);
-  const t = parseInt(document.getElementById("test-to")?.value);
+  const f = parseInt(row.fromEl.value);
+  const t = parseInt(row.toEl.value);
   return {
     from: Number.isNaN(f) ? b.lo : clamp(f),
     to: Number.isNaN(t) ? b.hi : clamp(t),
   };
 }
 
-function rangedPool(topic) {
-  const { from, to } = getTestRange();
-  return selectablePool(topic).filter((d) => d.qNum >= from && d.qNum <= to);
+function rowPool(row) {
+  const { from, to } = rowRange(row);
+  return selectablePool(row.select.value).filter(
+    (d) => d.qNum >= from && d.qNum <= to,
+  );
 }
 
-// Only the "N questions selected" hint (safe to call while typing).
-function updateTestRangeInfo() {
-  const select = document.getElementById("test-topic");
-  const info = document.getElementById("test-range-info");
-  if (!select || !info) return;
-  const n = rangedPool(select.value).length;
-  info.textContent = `${n} question${n === 1 ? "" : "s"} selected`;
+// Every row merged, duplicates removed, in the original question order.
+function testUnionPool() {
+  const seen = new Set();
+  testSources.forEach((r) => rowPool(r).forEach((d) => seen.add(d.qNum)));
+  return mcqData.filter((d) => seen.has(d.qNum));
 }
 
-// resetValues=true -> refill with the full range (lowest..highest).
-// resetValues=false -> keep what was typed, but clamp it into the bounds.
-// Called on dropdown change, on entering/leaving test setup, and when the
-// bookmark set changes — NOT on every keystroke (that would fight typing).
-function updateTestRange(resetValues) {
-  const fromEl = document.getElementById("test-from");
-  const toEl = document.getElementById("test-to");
-  if (!fromEl || !toEl) return;
-  const b = testRangeBounds();
-  if (b) {
-    fromEl.min = toEl.min = String(b.lo);
-    fromEl.max = toEl.max = String(b.hi);
-    if (resetValues) {
-      fromEl.value = String(b.lo);
-      toEl.value = String(b.hi);
-    } else {
-      const r = getTestRange(); // already clamped, empty -> bound
-      fromEl.value = String(r.from);
-      toEl.value = String(r.to);
-    }
-  } else {
-    fromEl.value = "";
-    toEl.value = "";
-  }
-  updateTestRangeInfo();
+function updateRowInfo(row) {
+  const n = rowPool(row).length;
+  row.info.textContent = `${n} question${n === 1 ? "" : "s"} selected`;
 }
 
-// Keeps the ⭐ Bookmarked count in the dropdown fresh and the Count box's max right.
-function refreshTestTopicSelect() {
-  const select = document.getElementById("test-topic");
-  if (!select) return;
-  const opt = select.querySelector(`option[value="${BOOKMARK_FILTER}"]`);
-  if (opt) opt.textContent = `⭐ Bookmarked (${countBookmarks()})`;
-  updateTestRange(false);
-}
-
-function ensureTopicSelect() {
-  if (document.getElementById("test-topic")) {
-    refreshTestTopicSelect(); // already injected — just refresh the bookmarked count
-    updateTestRange(true); // entering test setup: start with the full range
+function updateTotalInfo() {
+  const el = document.getElementById("test-total-info");
+  if (!el) return;
+  if (testSources.length < 2) {
+    el.style.display = "none";
     return;
   }
+  const n = testUnionPool().length;
+  el.textContent = `Total in this test: ${n} unique question${n === 1 ? "" : "s"}`;
+  el.style.display = "block";
+}
 
-  const topics = [...new Set(mcqData.map((d) => d.topic).filter(Boolean))];
+// resetValues=true -> refill the row with its full range (lowest..highest).
+// resetValues=false -> keep what was typed, but clamp it into the bounds.
+function updateRow(row, resetValues) {
+  const b = rowBounds(row);
+  if (b) {
+    row.fromEl.min = row.toEl.min = String(b.lo);
+    row.fromEl.max = row.toEl.max = String(b.hi);
+    if (resetValues) {
+      row.fromEl.value = String(b.lo);
+      row.toEl.value = String(b.hi);
+    } else {
+      const r = rowRange(row);
+      row.fromEl.value = String(r.from);
+      row.toEl.value = String(r.to);
+    }
+  } else {
+    row.fromEl.value = "";
+    row.toEl.value = "";
+  }
+  updateRowInfo(row);
+}
 
-  const countLabel = document.getElementById("test-count")?.closest("label");
-  const row = countLabel?.parentElement;
-  if (!row) return;
+// resetValues=true  -> drop the extra rows and refill the main row (fresh setup).
+// resetValues=false -> keep every row, just clamp values into their bounds.
+function updateTestRange(resetValues) {
+  if (resetValues) {
+    testSources.slice(1).forEach((r) => r.wrap && r.wrap.remove());
+    testSources = testSources.slice(0, 1);
+  }
+  testSources.forEach((r) => updateRow(r, resetValues));
+  updateTotalInfo();
+}
 
-  const label = document.createElement("label");
-  label.style.cssText =
+// Keeps the ⭐ Bookmarked counts in every dropdown fresh and ranges clamped.
+function refreshTestTopicSelect() {
+  testSources.forEach((r) => {
+    const opt = r.select.querySelector(`option[value="${BOOKMARK_FILTER}"]`);
+    if (opt) opt.textContent = `⭐ Bookmarked (${countBookmarks()})`;
+    updateRow(r, false);
+  });
+  updateTotalInfo();
+}
+
+// Builds one source row (dropdown + From/To). Returns the row object plus the
+// two <label> elements; the caller decides where they go.
+function buildSourceRow(isPrimary, topics) {
+  const labelCss =
     "display: flex; flex-direction: column; gap: 4px; font-size: 0.9em; font-weight: 600;";
-  label.textContent = topics.length ? "Topic" : "Questions";
+  const inputCss =
+    "width: 76px; padding: 6px 10px; border-radius: 7px; border: 1.5px solid var(--input-border); background: var(--input-bg); color: var(--text); font-size: 1em; outline: none;";
+
+  const topicLabel = document.createElement("label");
+  topicLabel.style.cssText = labelCss;
+  topicLabel.textContent = isPrimary
+    ? topics.length
+      ? "Topic"
+      : "Questions"
+    : "Also add";
 
   const select = document.createElement("select");
-  select.id = "test-topic";
+  if (isPrimary) select.id = "test-topic";
   select.style.cssText =
     "padding: 6px 10px; border-radius: 7px; border: 1.5px solid var(--input-border); background: var(--input-bg); color: var(--text); font-size: 1em; outline: none; cursor: pointer;";
 
@@ -1018,7 +1060,6 @@ function ensureTopicSelect() {
     ? `📚 All Topics (${mcqData.length})`
     : `📚 All Questions (${mcqData.length})`;
   select.appendChild(allOpt);
-
   topics.forEach((topic) => {
     const count = mcqData.filter((d) => d.topic === topic).length;
     const opt = document.createElement("option");
@@ -1026,51 +1067,123 @@ function ensureTopicSelect() {
     opt.textContent = `${topic} (${count})`;
     select.appendChild(opt);
   });
-
   const bmOpt = document.createElement("option");
   bmOpt.value = BOOKMARK_FILTER;
   bmOpt.textContent = `⭐ Bookmarked (${countBookmarks()})`;
   select.appendChild(bmOpt);
+  topicLabel.appendChild(select);
 
-  select.addEventListener("change", () => {
-    refreshTestTopicSelect();
-    updateTestRange(true);
-  });
-
-  label.appendChild(select);
-  row.insertBefore(label, countLabel); // Topic first, then Range, then Order
-
-  // From / To range (replaces Count)
   const rangeLabel = document.createElement("label");
-  rangeLabel.style.cssText =
-    "display: flex; flex-direction: column; gap: 4px; font-size: 0.9em; font-weight: 600;";
+  rangeLabel.style.cssText = labelCss;
   rangeLabel.textContent = "Questions (from - to)";
-  const inputCss =
-    "width: 76px; padding: 6px 10px; border-radius: 7px; border: 1.5px solid var(--input-border); background: var(--input-bg); color: var(--text); font-size: 1em; outline: none;";
   const rangeRow = document.createElement("div");
   rangeRow.style.cssText = "display: flex; align-items: center; gap: 6px;";
   const fromEl = document.createElement("input");
   fromEl.type = "number";
-  fromEl.id = "test-from";
-  fromEl.style.cssText = inputCss;
+  const toEl = document.createElement("input");
+  toEl.type = "number";
+  if (isPrimary) {
+    fromEl.id = "test-from";
+    toEl.id = "test-to";
+  }
+  fromEl.style.cssText = toEl.style.cssText = inputCss;
   const dash = document.createElement("span");
   dash.textContent = "to";
   dash.style.fontWeight = "400";
-  const toEl = document.createElement("input");
-  toEl.type = "number";
-  toEl.id = "test-to";
-  toEl.style.cssText = inputCss;
-  [fromEl, toEl].forEach((el) => {
-    el.addEventListener("input", updateTestRangeInfo); // live count while typing
-    el.addEventListener("change", () => updateTestRange(false)); // clamp when done typing
-  });
   rangeRow.append(fromEl, dash, toEl);
   const info = document.createElement("span");
-  info.id = "test-range-info";
   info.style.cssText = "font-size: 0.8em; font-weight: 400; opacity: 0.75;";
   rangeLabel.append(rangeRow, info);
-  row.insertBefore(rangeLabel, countLabel);
+
+  const row = { select, fromEl, toEl, info, wrap: null };
+
+  select.addEventListener("change", () => {
+    updateRow(row, true); // new pool -> start with its full range
+    updateTotalInfo();
+  });
+  [fromEl, toEl].forEach((el) => {
+    el.addEventListener("input", () => {
+      updateRowInfo(row); // live count while typing (no rewriting the box)
+      updateTotalInfo();
+    });
+    el.addEventListener("change", () => {
+      updateRow(row, false); // clamp when done typing
+      updateTotalInfo();
+    });
+  });
+
+  return { row, topicLabel, rangeLabel };
+}
+
+function addExtraSourceRow(topics) {
+  const container = document.getElementById("test-extra-sources");
+  if (!container) return;
+  const { row, topicLabel, rangeLabel } = buildSourceRow(false, topics);
+  row.select.value = BOOKMARK_FILTER; // handy default: merge the bookmarked ones
+
+  const wrap = document.createElement("div");
+  wrap.style.cssText =
+    "display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; margin-top: 14px;";
+  const removeBtn = document.createElement("button");
+  removeBtn.type = "button";
+  removeBtn.className = "btn btn-secondary";
+  removeBtn.textContent = "✕";
+  removeBtn.title = "Remove this set";
+  removeBtn.style.cssText = "margin-top: 24px; padding: 6px 12px;";
+  removeBtn.onclick = () => {
+    testSources = testSources.filter((r) => r !== row);
+    wrap.remove();
+    updateTotalInfo();
+  };
+  wrap.append(topicLabel, rangeLabel, removeBtn);
+  row.wrap = wrap;
+  container.appendChild(wrap);
+  testSources.push(row);
+  updateRow(row, true);
+  updateTotalInfo();
+}
+
+function ensureTopicSelect() {
+  if (document.getElementById("test-topic")) {
+    refreshTestTopicSelect(); // already injected — just refresh the bookmarked count
+    updateTestRange(true); // entering test setup: start fresh with the full range
+    return;
+  }
+
+  const topics = [...new Set(mcqData.map((d) => d.topic).filter(Boolean))];
+
+  const countLabel = document.getElementById("test-count")?.closest("label");
+  const row = countLabel?.parentElement;
+  if (!row) return;
+
+  const main = buildSourceRow(true, topics);
+  row.insertBefore(main.topicLabel, countLabel); // Topic, then Range, then Order
+  row.insertBefore(main.rangeLabel, countLabel);
   countLabel.style.display = "none"; // old Count box is no longer used
+  testSources = [main.row];
+
+  // "+" next to Order: add another set of questions to merge into the test
+  const orderLabel = document.getElementById("test-order")?.closest("label");
+  const plusBtn = document.createElement("button");
+  plusBtn.type = "button";
+  plusBtn.id = "test-add-source";
+  plusBtn.className = "btn btn-secondary";
+  plusBtn.textContent = "+";
+  plusBtn.title = "Add another set of questions (e.g. Bookmarked) to this test";
+  plusBtn.style.cssText =
+    "align-self: flex-start; margin-top: 24px; padding: 6px 14px; font-size: 1.1em; font-weight: 700;";
+  plusBtn.onclick = () => addExtraSourceRow(topics);
+  if (orderLabel) orderLabel.after(plusBtn);
+  else row.appendChild(plusBtn);
+
+  const extra = document.createElement("div");
+  extra.id = "test-extra-sources";
+  row.after(extra);
+  const total = document.createElement("div");
+  total.id = "test-total-info";
+  total.style.cssText =
+    "display: none; margin-top: 10px; font-size: 0.9em; font-weight: 600;";
+  extra.after(total);
 
   refreshTestTopicSelect();
   updateTestRange(true);
@@ -1088,30 +1201,39 @@ function exitTestMode() {
 
 function startTest() {
   const order = document.getElementById("test-order").value;
-  const topicSel = document.getElementById("test-topic");
-  const topic = topicSel ? topicSel.value : "all";
 
-  let pool = selectablePool(topic);
-  if (topic === BOOKMARK_FILTER && !pool.length) {
-    showToast("⭐ No bookmarked questions to test yet");
-    return;
-  }
-  testBookmarkMode = topic === BOOKMARK_FILTER;
-
-  // From / To (by qNum), clamped into the available questions. The test uses
-  // every question inside the range.
-  const { from, to } = getTestRange();
-  if (from > to) {
-    showToast("'From' must be less than or equal to 'To'");
-    updateTestRange(false);
-    return;
+  // Merge every source row (main dropdown + any "+" rows), each limited to its
+  // own From/To range (by qNum), duplicates removed.
+  for (const r of testSources) {
+    if (!rowBounds(r)) continue; // empty pool (e.g. no bookmarks) — contributes nothing
+    const { from, to } = rowRange(r);
+    if (from > to) {
+      showToast("'From' must be less than or equal to 'To'");
+      updateTestRange(false);
+      return;
+    }
   }
   updateTestRange(false); // write the clamped values back into the boxes
-  pool = pool.filter((d) => d.qNum >= from && d.qNum <= to);
+  let pool = testUnionPool();
   if (!pool.length) {
-    showToast("No questions in this range");
+    const noBookmarks =
+      testSources.some((r) => r.select.value === BOOKMARK_FILTER) &&
+      !selectablePool(BOOKMARK_FILTER).length;
+    showToast(
+      noBookmarks
+        ? "⭐ No bookmarked questions to test yet"
+        : "No questions in this range",
+    );
     return;
   }
+  // Bookmark protection: when a ⭐ Bookmarked set is part of the test, the
+  // questions that were bookmarked at the start keep their bookmark whatever
+  // is answered. Others behave normally (wrong -> bookmarked).
+  const hasBookmarkSet = testSources.some((r) => r.select.value === BOOKMARK_FILTER);
+  testProtectedBookmarks = new Set(
+    hasBookmarkSet ? pool.filter((d) => isBookmarked(d.qNum)).map((d) => d.qNum) : [],
+  );
+  testBookmarkMode = testSources.every((r) => r.select.value === BOOKMARK_FILTER);
   const count = pool.length;
 
   if (order === "shuffle") {
@@ -1247,8 +1369,12 @@ function bindTestPassageToggle(qText) {
 
 function answerQuestion(choiceIdx) {
   testAnswers[testCurrent] = choiceIdx;
-  // In a ⭐ Bookmarked test, right/wrong answers never change bookmark status.
-  if (!testBookmarkMode) autoBookmarkFromAnswer(testQueue[testCurrent], choiceIdx);
+  // In a ⭐ Bookmarked test (or for questions bookmarked at the start of a merged test), right/wrong answers never change bookmark status.
+  if (
+    !testBookmarkMode &&
+    !testProtectedBookmarks.has(testQueue[testCurrent].qNum)
+  )
+    autoBookmarkFromAnswer(testQueue[testCurrent], choiceIdx);
   renderTestQuestion();
 }
 

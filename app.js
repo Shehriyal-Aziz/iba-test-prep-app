@@ -53,6 +53,335 @@ let currentTopicFilter = "all"; // which chip is active on the Notes page
 })();
 
 // =====================================================
+//  CLOUD SYNC — bookmarks + notes follow you to every device (Supabase)
+//  - Fill SYNC_URL and SYNC_KEY below (see sync-setup.sql / setup steps).
+//  - Left empty = sync is OFF and the app behaves exactly as before.
+//  - Your secret "sync code" (made once, pasted on your other devices) is the
+//    only key to your row: nobody without it can read or change your data.
+//  - Merge rule: per bookmark/note, the newest change wins (deletes sync too).
+//  - Works offline: changes wait in a queue and upload when you're back online.
+//  - Cache clearing / deploys never touch this data.
+// =====================================================
+const SYNC_URL = ""; // e.g. "https://abcdxyz.supabase.co"
+const SYNC_KEY = ""; // Supabase "anon" / "publishable" key (safe to be public)
+
+const Sync = (() => {
+  const enabled = !!(SYNC_URL && SYNC_KEY);
+  const TRACK = /^mcq-.+-(bm|note)-\d+$/; // only bookmarks + notes are synced
+  const K_CODE = "mcq-sync-code";
+  const K_META = "mcq-sync-meta"; // { key: lastChangedMs }
+  const K_DIRTY = "mcq-sync-dirty"; // [keys waiting to upload]
+  const K_LAST = "mcq-sync-last";
+  const CODE_RE = /^[A-Za-z0-9_-]{20,64}$/;
+
+  let applying = false; // true while we write remote data locally (don't mark it dirty)
+  let pushTimer = null;
+  let status = "off"; // off | idle | syncing | ok | offline
+  let btn = null;
+
+  const loadJSON = (k, d) => {
+    try {
+      return JSON.parse(localStorage.getItem(k)) ?? d;
+    } catch (_) {
+      return d;
+    }
+  };
+  const getCode = () => {
+    const c = localStorage.getItem(K_CODE);
+    return c && CODE_RE.test(c) ? c : "";
+  };
+  const testRunning = () => {
+    const t = document.getElementById("test-active");
+    return !!t && t.style.display === "block";
+  };
+
+  // ---- track every bookmark / note change (works with the existing code as-is)
+  function markDirty(key) {
+    const meta = loadJSON(K_META, {});
+    const dirty = new Set(loadJSON(K_DIRTY, []));
+    meta[key] = Date.now();
+    dirty.add(key);
+    localStorage.setItem(K_META, JSON.stringify(meta));
+    localStorage.setItem(K_DIRTY, JSON.stringify([...dirty]));
+    schedulePush();
+  }
+  if (enabled) {
+    const origSet = Storage.prototype.setItem;
+    const origRem = Storage.prototype.removeItem;
+    Storage.prototype.setItem = function (k, v) {
+      const track = this === localStorage && TRACK.test(k);
+      const before = track ? this.getItem(k) : null;
+      origSet.call(this, k, v);
+      if (track && !applying && String(v) !== before) markDirty(k);
+    };
+    Storage.prototype.removeItem = function (k) {
+      const track = this === localStorage && TRACK.test(k);
+      const before = track ? this.getItem(k) : null;
+      origRem.call(this, k);
+      if (track && !applying && before !== null) markDirty(k);
+    };
+  }
+
+  // ---- talking to Supabase
+  async function rpc(fn, body, keepalive) {
+    const headers = { "Content-Type": "application/json", apikey: SYNC_KEY };
+    if (SYNC_KEY.startsWith("eyJ")) headers.Authorization = `Bearer ${SYNC_KEY}`; // legacy anon JWT
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 9000) : null;
+    try {
+      const res = await fetch(`${SYNC_URL}/rest/v1/rpc/${fn}`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify(body),
+        keepalive: !!keepalive,
+        signal: ctrl ? ctrl.signal : undefined,
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  function buildPatch() {
+    const meta = loadJSON(K_META, {});
+    const patch = {};
+    loadJSON(K_DIRTY, []).forEach((k) => {
+      const v = localStorage.getItem(k); // null = deleted -> tombstone
+      patch[k] = { v: v === null ? null : v, t: meta[k] || Date.now() };
+    });
+    return patch;
+  }
+
+  function applyRemote(remote) {
+    const meta = loadJSON(K_META, {});
+    let changed = 0;
+    applying = true;
+    try {
+      for (const [k, e] of Object.entries(remote || {})) {
+        if (!TRACK.test(k) || !e || typeof e.t !== "number") continue;
+        if (e.t <= (meta[k] || 0)) continue; // we already have something newer
+        const nv = e.v === null || e.v === undefined ? null : String(e.v);
+        if (localStorage.getItem(k) !== nv) {
+          if (nv === null) localStorage.removeItem(k);
+          else localStorage.setItem(k, nv);
+          changed++;
+        }
+        meta[k] = e.t;
+      }
+    } finally {
+      applying = false;
+    }
+    localStorage.setItem(K_META, JSON.stringify(meta));
+    return changed;
+  }
+
+  // one round trip: upload what's waiting, download the merged result
+  async function syncNow(opts = {}) {
+    const code = getCode();
+    if (!enabled || !code) return { changed: 0 };
+    setStatus("syncing");
+    const patch = buildPatch();
+    const sent = Object.keys(patch);
+    let remote;
+    try {
+      remote = sent.length
+        ? await rpc("mcq_push", { p_code: code, p_patch: patch })
+        : await rpc("mcq_pull", { p_code: code });
+    } catch (err) {
+      console.warn("Sync failed (will retry):", err);
+      setStatus("offline");
+      return { changed: 0, failed: true };
+    }
+    if (sent.length) {
+      // drop from the queue only what was uploaded unchanged
+      const meta = loadJSON(K_META, {});
+      const dirty = loadJSON(K_DIRTY, []).filter(
+        (k) => !(k in patch) || meta[k] !== patch[k].t,
+      );
+      localStorage.setItem(K_DIRTY, JSON.stringify(dirty));
+    }
+    const changed = opts.applyRemote === false ? 0 : applyRemote(remote);
+    localStorage.setItem(K_LAST, String(Date.now()));
+    setStatus("ok");
+    return { changed };
+  }
+
+  function schedulePush() {
+    if (!getCode()) return;
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(async () => {
+      await syncNow({ applyRemote: !testRunning() });
+    }, 1500);
+  }
+
+  // refresh the page after a pull brought changes (never in the middle of a test / typing)
+  function refreshIfChanged(res) {
+    if (!res || !res.changed) return;
+    const tag = document.activeElement && document.activeElement.tagName;
+    if (testRunning() || tag === "TEXTAREA" || tag === "INPUT") {
+      if (typeof showToast === "function") showToast("☁ New changes from another device — reopen to see them");
+      return;
+    }
+    location.reload();
+  }
+
+  // keys saved before sync existed: upload them, but any newer remote change still wins
+  function adoptExistingKeys() {
+    const meta = loadJSON(K_META, {});
+    const dirty = new Set(loadJSON(K_DIRTY, []));
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (TRACK.test(k) && !(k in meta)) {
+        meta[k] = 1;
+        dirty.add(k);
+      }
+    }
+    localStorage.setItem(K_META, JSON.stringify(meta));
+    localStorage.setItem(K_DIRTY, JSON.stringify([...dirty]));
+  }
+
+  function setCode(code) {
+    if (!CODE_RE.test(code)) return false;
+    localStorage.setItem(K_CODE, code);
+    adoptExistingKeys();
+    return true;
+  }
+  function createCode() {
+    const b = new Uint8Array(12);
+    crypto.getRandomValues(b);
+    const code = [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
+    setCode(code);
+    return code;
+  }
+
+  // ---- small UI: ☁ button (bottom-left) + panel
+  function setStatus(s) {
+    status = s;
+    if (!btn) return;
+    btn.textContent = { off: "☁", idle: "☁", syncing: "☁…", ok: "☁✓", offline: "☁⚠" }[s] || "☁";
+    btn.title =
+      s === "ok" ? "Synced" : s === "offline" ? "Offline — will retry" : s === "syncing" ? "Syncing…" : "Cloud sync";
+  }
+  function syncLink() {
+    return `${location.origin}/index.html?sync=${getCode()}`;
+  }
+  async function copy(text, msg) {
+    try {
+      await navigator.clipboard.writeText(text);
+      if (typeof showToast === "function") showToast(msg);
+    } catch (_) {
+      window.prompt("Copy this:", text);
+    }
+  }
+  function openPanel() {
+    const old = document.getElementById("sync-panel");
+    if (old) old.remove();
+    const code = getCode();
+    const last = Number(localStorage.getItem(K_LAST)) || 0;
+    const wrap = document.createElement("div");
+    wrap.id = "sync-panel";
+    wrap.style.cssText =
+      "position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:18px;";
+    const card = document.createElement("div");
+    card.style.cssText =
+      "background:#fff;color:#111;max-width:420px;width:100%;border-radius:16px;padding:20px;font-family:Arial,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.4);";
+    const b = (id, label, bg) =>
+      `<button id="${id}" style="margin:6px 6px 0 0;padding:9px 14px;border:0;border-radius:9px;background:${bg || "#1e3a5f"};color:#fff;font-weight:700;cursor:pointer">${label}</button>`;
+    card.innerHTML = code
+      ? `<h3 style="margin:0 0 8px">☁ Sync is ON</h3>
+         <p style="margin:0 0 8px;font-size:14px;color:#444">Bookmarks &amp; notes sync across all devices that use this code.${last ? " Last sync: " + new Date(last).toLocaleTimeString() : ""}</p>
+         <input id="sync-code" readonly value="${code}" style="width:100%;box-sizing:border-box;padding:9px;border:1px solid #bbb;border-radius:8px;font-family:monospace">
+         ${b("sync-copy-code", "Copy code")}${b("sync-copy-link", "Copy link")}${b("sync-now", "Sync now", "#2563eb")}${b("sync-off", "Disconnect", "#64748b")}${b("sync-close", "Close", "#64748b")}
+         <p style="margin:10px 0 0;font-size:12px;color:#666">On your other device: open the copied link, or paste the code in ☁ → Connect. Keep the code private.</p>`
+      : `<h3 style="margin:0 0 8px">☁ Cloud sync</h3>
+         <p style="margin:0 0 8px;font-size:14px;color:#444">First device: create a sync code. Other devices: paste the same code.</p>
+         ${b("sync-create", "Create sync code (first device)", "#2563eb")}
+         <p style="margin:14px 0 6px;font-size:14px;color:#444">Already have a code?</p>
+         <input id="sync-in" placeholder="paste sync code" style="width:100%;box-sizing:border-box;padding:9px;border:1px solid #bbb;border-radius:8px;font-family:monospace">
+         ${b("sync-connect", "Connect")}${b("sync-close", "Close", "#64748b")}`;
+    wrap.appendChild(card);
+    wrap.addEventListener("click", (e) => {
+      if (e.target === wrap) wrap.remove();
+    });
+    document.body.appendChild(wrap);
+    const $ = (id) => card.querySelector("#" + id);
+    const close = () => wrap.remove();
+    $("sync-close") && ($("sync-close").onclick = close);
+    $("sync-copy-code") && ($("sync-copy-code").onclick = () => copy(code, "Code copied"));
+    $("sync-copy-link") && ($("sync-copy-link").onclick = () => copy(syncLink(), "Link copied"));
+    $("sync-now") && ($("sync-now").onclick = async () => { const r = await syncNow(); close(); refreshIfChanged(r); });
+    $("sync-off") && ($("sync-off").onclick = () => { localStorage.removeItem(K_CODE); close(); setStatus("off"); });
+    $("sync-create") && ($("sync-create").onclick = async () => { createCode(); await syncNow(); openPanel(); });
+    $("sync-connect") && ($("sync-connect").onclick = async () => {
+      const v = ($("sync-in").value || "").trim();
+      if (!setCode(v)) { if (typeof showToast === "function") showToast("That code doesn't look right"); return; }
+      const r = await syncNow();
+      close();
+      refreshIfChanged(r);
+      if (!r.changed && typeof showToast === "function") showToast("☁ Connected");
+    });
+  }
+  function buildUI() {
+    btn = document.createElement("button");
+    btn.id = "sync-btn";
+    btn.type = "button";
+    btn.style.cssText =
+      "position:fixed;left:12px;bottom:12px;z-index:9998;min-width:42px;height:38px;padding:0 10px;border-radius:19px;border:1px solid rgba(255,255,255,.4);background:#1e3a5f;color:#fff;font-size:15px;opacity:.88;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);";
+    btn.onclick = openPanel;
+    document.body.appendChild(btn);
+    setStatus(getCode() ? "idle" : "off");
+  }
+
+  // ---- startup
+  async function start() {
+    if (!enabled) return { changed: 0 };
+    // link like  /index.html?sync=CODE  connects this device
+    try {
+      const u = new URL(location.href);
+      const c = u.searchParams.get("sync");
+      if (c && setCode(c)) {
+        u.searchParams.delete("sync");
+        history.replaceState(null, "", u.pathname + (u.search || "") + u.hash);
+      }
+    } catch (_) {}
+    if (document.body) buildUI();
+    else document.addEventListener("DOMContentLoaded", buildUI);
+    if (!getCode()) return { changed: 0 };
+    adoptExistingKeys();
+    const res = await syncNow();
+
+    // keep devices in step while the app is open
+    document.addEventListener("visibilitychange", async () => {
+      if (!getCode()) return;
+      if (document.hidden) {
+        const patch = buildPatch();
+        if (Object.keys(patch).length) rpc("mcq_push", { p_code: getCode(), p_patch: patch }, true).catch(() => {});
+      } else {
+        refreshIfChanged(await syncNow({ applyRemote: !testRunning() }));
+      }
+    });
+    window.addEventListener("online", async () => refreshIfChanged(await syncNow({ applyRemote: !testRunning() })));
+    setInterval(async () => {
+      if (!document.hidden && getCode()) refreshIfChanged(await syncNow({ applyRemote: !testRunning() }));
+    }, 60000);
+    return res;
+  }
+
+  return { start, syncNow, setCode, createCode, getCode, enabled };
+})();
+window.IbaSync = Sync; // handy for the console: IbaSync.getCode()
+
+// Sync first (max 2.5 s), then start the app, so bookmarks from your other
+// devices are already there when the page renders.
+async function bootWithSync() {
+  const startPromise = Sync.start().catch(() => ({ changed: 0 }));
+  const first = await Promise.race([startPromise, new Promise((r) => setTimeout(() => r(null), 2500))]);
+  if (window.MCQ_DATA_URL) init(); // home page (index.html) has no question data
+  if (first === null) startPromise.then((res) => { if (res && res.changed) location.reload(); });
+}
+
+// =====================================================
 //  AUTO-UPDATE after every deploy (works with sw.js)
 //  Each push gives sw.js a new BUILD_ID -> the browser installs the new service
 //  worker -> it deletes all old caches -> this page reloads ONCE so the newest
@@ -75,7 +404,7 @@ if ("serviceWorker" in navigator) {
 // =====================================================
 //  BOOT
 // =====================================================
-init();
+bootWithSync();
 
 async function init() {
   restoreDarkMode();
